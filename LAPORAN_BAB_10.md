@@ -7,9 +7,6 @@
 - **Kelas:** SE08-02
 - **Repository GitHub:** https://github.com/gogowap/Pemrograman-WEB-Pedal-raya-_Rizqi-Nawaf-Putra-Rosyadi_1031224300110_SE08-02.git
 
----
-
-## Ringkasan Pengembangan (Pekan 9 ke Pekan 10)
 
 Pada Pekan 9, backend **PedalRaya** dibangun menggunakan **NestJS** dengan penyimpanan sementara berupa array di memori (`private routes: Route[]`). Pada **Pekan 10 (Bab 10)**, penyimpanan array tersebut digantikan dengan basis data **PostgreSQL** menggunakan **Prisma ORM** sehingga seluruh data rute bersepeda (Create, Read, Update, Delete) tersimpan secara permanen meskipun server NestJS di-restart.
 
@@ -181,8 +178,6 @@ Ketika data ditambah, diubah, atau dihapus melalui frontend (`http://localhost:5
 ---
 
 ## Lampiran Screenshot
-
-> Letakkan screenshot terbaru Bab 10 (migrasi, tabel PostgreSQL/Prisma Studio, REST Client, tampilan Desktop & Mobile) pada folder `docs/screenshots/` dan sesuaikan tautan berikut bila menambah file baru:
 
 - **REST Client & API:**
   - `docs/screenshots/01-rest-client-get-all.png`
