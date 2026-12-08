@@ -96,14 +96,12 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
       const updatePayload = {
         nama: formData.nama.trim(),
         kategori: formData.kategori,
-        kategoriLabel: categoryLabels[formData.kategori] || 'Gowes',
         lokasi: formData.lokasi.trim(),
         kondisi: formData.kondisi.trim() || 'Kondisi Jalan Campuran',
         jarak: Number(formData.jarak),
         elevasi: Number(formData.elevasi) || 0,
         durasi: formData.durasi.trim() || `${(Number(formData.jarak) / 20).toFixed(1)} Jam`,
         kesulitan: formData.kesulitan,
-        kesulitanLabel: difficultyLabels[formData.kesulitan] || 'Menengah',
         rekomendasi: formData.rekomendasi.trim() || 'Periksa kondisi rem dan ban',
         foto: formData.foto || SAMPLE_PHOTOS[0].url,
         deskripsi: formData.deskripsi.trim() || 'Rute petualangan bersepeda pilihan komunitas PedalRaya.',
@@ -172,7 +170,7 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
 
         {errorMsg && (
           <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-center justify-between">
-            <span>⚠️ {errorMsg}</span>
+            <span>{errorMsg}</span>
             <button onClick={() => setErrorMsg('')} className="font-bold ml-2">✕</button>
           </div>
         )}

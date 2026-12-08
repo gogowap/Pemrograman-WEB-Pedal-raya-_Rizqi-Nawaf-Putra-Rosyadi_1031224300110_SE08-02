@@ -43,6 +43,15 @@ export class RoutesController {
   }
 
   /**
+   * HTTP GET /routes/stats
+   * Endpoint lanjutan: mengambil statistik rute (count, sum, avg, groupBy)
+   */
+  @Get('stats')
+  getStats() {
+    return this.routesService.getStats();
+  }
+
+  /**
    * HTTP GET /routes/:id
    * Mengambil satu rute spesifik berdasarkan ID
    */

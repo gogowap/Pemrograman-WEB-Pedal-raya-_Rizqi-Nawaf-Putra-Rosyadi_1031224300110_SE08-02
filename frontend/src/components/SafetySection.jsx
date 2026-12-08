@@ -163,15 +163,15 @@ export default function SafetySection() {
           </p>
           <ul className="space-y-2.5 text-xs text-[#292D28]/80">
             <li className="flex items-start gap-2">
-              <span className="text-[#244B37] font-bold">👋</span>
+              <span className="text-[#244B37] font-bold">01.</span>
               <span><strong>Tangan Menunjuk Bawah Bergetar:</strong> Ada lubang jalan (pothole), pasir licin, atau kerikil berbahaya di lajur.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#244B37] font-bold">✋</span>
+              <span className="text-[#244B37] font-bold">02.</span>
               <span><strong>Tangan Terangkat Tegak:</strong> Aba-aba rombongan melambat atau bersiap berhenti di lampu merah / perempatan.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#244B37] font-bold">👉</span>
+              <span className="text-[#244B37] font-bold">03.</span>
               <span><strong>Lambaian Tangan ke Belakang:</strong> Aba-aba menyalip halangan atau memberi jalan bagi kendaraan lain.</span>
             </li>
           </ul>

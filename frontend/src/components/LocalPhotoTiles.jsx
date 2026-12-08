@@ -66,7 +66,7 @@ export default function LocalPhotoTiles({ uploadedPhoto, selected, onUpload, onS
         title="Unggah foto dari perangkat"
         className="rounded-xl aspect-[4/3] border-2 border-dashed border-[#244B37]/40 bg-[#F6F4ED] text-[#244B37] hover:bg-[#244B37]/5 flex flex-col items-center justify-center gap-0.5 p-1 transition-colors cursor-pointer"
       >
-        <span className="text-lg leading-none">📁</span>
+        <span className="text-base font-bold leading-none">+</span>
         <span className="text-[10px] font-bold leading-tight text-center">Unggah foto</span>
       </button>
       {uploadedPhoto && (

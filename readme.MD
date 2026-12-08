@@ -1,5 +1,5 @@
 # PedalRaya - Platform Komunitas & Rute Bersepeda (Fullstack)
-> **Tugas Praktikum Pemrograman Web - Bab 9: NestJS Dasar + Struktur MVC**
+> **Tugas Praktikum Pemrograman Web - Bab 9 (NestJS MVC) & Bab 10 (PostgreSQL + Prisma ORM)**
 
 ---
 
@@ -23,25 +23,35 @@
 
 Pada **Bab 9**, fondasi backend dibangun menggunakan **NestJS** dengan menerapkan pola arsitektur **MVC (Model-View-Controller)**, Dependency Injection, validasi data otomatis menggunakan `class-validator`, dan terintegrasi secara *real-time* dengan frontend **React (Vite + Tailwind CSS)**.
 
+Pada **Bab 10**, penyimpanan data yang sebelumnya menggunakan array di memori ditingkatkan ke basis data **PostgreSQL** menggunakan **Prisma ORM** (`PrismaService`, `schema.prisma`, migrasi `npx prisma migrate dev`, seeding, filter `where`, serta endpoint statistik `GET /routes/stats`) sehingga data tersimpan secara permanen.
+
 ---
 
 ## Struktur Proyek (Monorepo Folder)
 
 ```text
 Pedalraya/
-├── backend/                  # Backend Application (NestJS MVC + TypeScript)
+├── backend/                  # Backend Application (NestJS MVC + Prisma ORM + PostgreSQL)
+│   ├── prisma/
+│   │   ├── migrations/                   # Riwayat migrasi PostgreSQL
+│   │   ├── schema.prisma                 # Model Route (tabel routes)
+│   │   └── seed.js                       # Data awal 5 rute PedalRaya
 │   ├── src/
+│   │   ├── prisma/
+│   │   │   ├── prisma.module.ts          # Global PrismaModule
+│   │   │   └── prisma.service.ts         # PrismaService provider ($connect/$disconnect)
 │   │   ├── routes/
 │   │   │   ├── dto/
 │   │   │   │   ├── create-route.dto.ts   # DTO Validasi POST (class-validator)
 │   │   │   │   └── update-route.dto.ts   # DTO Validasi PATCH (PartialType)
 │   │   │   ├── entities/
 │   │   │   │   └── route.entity.ts       # Model Entity Rute (>5 variasi tipe data)
-│   │   │   ├── routes.controller.ts      # Controller REST API (GET, POST, PATCH, DELETE)
-│   │   │   ├── routes.service.ts         # Service CRUD In-Memory Array + Exceptions
+│   │   │   ├── routes.controller.ts      # Controller REST API (GET, POST, PATCH, DELETE, stats)
+│   │   │   ├── routes.service.ts         # Service CRUD Prisma Client + Exceptions
 │   │   │   └── routes.module.ts          # Module Konfigurasi Routes
 │   │   ├── app.module.ts
 │   │   └── main.ts                       # Entrypoint: Global ValidationPipe & CORS
+│   ├── .env.example                      # Contoh variabel environment DATABASE_URL
 │   ├── routes.http                       # File Uji Coba REST Client (VS Code)
 │   ├── test-api.js                       # Skrip Otomasi Pengujian Seluruh Endpoint
 │   └── package.json
@@ -97,7 +107,14 @@ cd backend
 # 2. Install seluruh dependensi
 npm install
 
-# 3. Jalankan server dalam mode development
+# 3. Salin .env.example menjadi .env lalu sesuaikan DATABASE_URL PostgreSQL Anda
+cp .env.example .env
+
+# 4. Jalankan migrasi Prisma & isi data awal (seed)
+npx prisma migrate dev --name init
+npx prisma db seed
+
+# 5. Jalankan server dalam mode development
 npm run start:dev
 ```
 

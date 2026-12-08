@@ -43,6 +43,23 @@ export const routeApi = {
   },
 
   /**
+   * GET /routes/stats - Mengambil statistik rute dari PostgreSQL via Prisma
+   */
+  async getStats() {
+    const res = await fetch(`${API_BASE_URL}/stats`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || `Gagal mengambil statistik (HTTP ${res.status})`);
+    }
+
+    return await res.json();
+  },
+
+  /**
    * GET /routes/:id - Mengambil satu rute berdasarkan ID
    */
   async getRouteById(id) {

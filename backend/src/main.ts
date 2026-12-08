@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule, ObserveInstrument } from './app.module.js';
@@ -28,7 +29,7 @@ async function bootstrap() {
 
   const port = process.env.PORT ?? 3000;
   await app.listen(port);
-  console.log(`🚴‍♂️ PedalRaya Backend berjalan di: http://localhost:${port}`);
-  console.log(`📡 Endpoint Routes: http://localhost:${port}/routes`);
+  console.log(`PedalRaya Backend berjalan di: http://localhost:${port}`);
+  console.log(`Endpoint Routes: http://localhost:${port}/routes`);
 }
 await bootstrap();

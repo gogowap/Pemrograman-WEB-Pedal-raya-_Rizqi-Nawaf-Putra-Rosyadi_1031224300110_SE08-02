@@ -115,7 +115,7 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
 
         {errorMsg && (
           <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-center justify-between">
-            <span>⚠️ {errorMsg}</span>
+            <span>{errorMsg}</span>
             <button onClick={() => setErrorMsg('')} className="font-bold ml-2">✕</button>
           </div>
         )}

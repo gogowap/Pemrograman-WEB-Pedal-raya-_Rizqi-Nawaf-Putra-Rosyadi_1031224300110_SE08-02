@@ -91,7 +91,7 @@ export default function SpotsSection() {
                   />
                 </div>
               )}
-              <span className="text-xs text-[#78916A] block mb-3">📍 {spot.lokasi}</span>
+              <span className="text-xs text-[#78916A] block mb-3">{spot.lokasi}</span>
               <p className="text-xs text-[#292D28]/75 leading-relaxed mb-4">
                 {spot.deskripsi}
               </p>

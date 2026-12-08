@@ -98,9 +98,8 @@ export default function RouteList({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari rute berdasarkan nama, lokasi, atau daerah..."
-              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-xs text-[#292D28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-xs text-[#292D28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
             />
-            <span className="absolute left-3 top-3 text-xs text-[#292D28]/40">🔍</span>
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
@@ -171,8 +170,8 @@ export default function RouteList({
         </div>
       ) : filteredRoutes.length === 0 ? (
         <div className="bg-white rounded-3xl p-10 text-center border border-[#244B37]/15 shadow-sm my-6">
-          <div className="w-12 h-12 rounded-xl bg-[#F6F4ED] text-[#78916A] flex items-center justify-center mx-auto mb-3 text-xl">
-            🔍
+          <div className="w-12 h-12 rounded-xl bg-[#F6F4ED] text-[#78916A] flex items-center justify-center mx-auto mb-3 text-xs font-bold">
+            0
           </div>
           <h3 className="text-xl font-bold text-[#183426] mb-1">
             Belum ada rute bersepeda yang sesuai kriteria

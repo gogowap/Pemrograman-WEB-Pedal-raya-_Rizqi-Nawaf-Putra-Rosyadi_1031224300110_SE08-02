@@ -111,7 +111,7 @@ export default function ProductDetailModal({ product, onClose }) {
                   {deskripsi}
                 </p>
                 <div className="p-3 bg-[#F6F4ED] rounded-xl text-xs text-[#244B37] font-semibold border border-[#244B37]/10">
-                  💡 Tips: Disarankan melakukan transaksi Cash on Delivery (COD) dan cek fisik barang di titik ramah pesepeda PedalRaya.
+                  Tips: Disarankan melakukan transaksi Cash on Delivery (COD) dan cek fisik barang di titik ramah pesepeda PedalRaya.
                 </div>
               </section>
 
@@ -217,7 +217,7 @@ export default function ProductDetailModal({ product, onClose }) {
                     {formattedPrice}
                   </strong>
                   <span className="text-xs text-[#292D28]/60 mt-1 block">
-                    📍 Lokasi: {lokasi}
+                    Lokasi: {lokasi}
                   </span>
                 </div>
 
@@ -244,12 +244,11 @@ export default function ProductDetailModal({ product, onClose }) {
                   rel="noreferrer"
                   className="w-full py-3.5 px-4 rounded-xl font-bold text-xs text-white bg-[#244B37] hover:bg-[#183426] transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer text-center"
                 >
-                  <span>💬</span>
                   <span>Hubungi Penjual via WhatsApp</span>
                 </a>
 
                 <div className="text-[11px] text-[#292D28]/60 leading-relaxed border-t border-[#244B37]/10 pt-4">
-                  🛡️ <strong>Keamanan Transaksi:</strong> Jangan pernah mentransfer uang muka sebelum melihat dan memeriksa barang langsung bersama penjual.
+                  <strong>Keamanan Transaksi:</strong> Jangan pernah mentransfer uang muka sebelum melihat dan memeriksa barang langsung bersama penjual.
                 </div>
               </div>
 

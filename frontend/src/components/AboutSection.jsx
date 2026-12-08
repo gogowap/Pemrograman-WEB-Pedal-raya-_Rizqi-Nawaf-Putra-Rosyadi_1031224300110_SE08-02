@@ -5,32 +5,32 @@ export default function AboutSection({ onExploreRoutes }) {
     {
       title: 'Keselamatan Utama',
       desc: 'Setiap kayuhan harus pulang dengan selamat ke rumah. Helm berstandar dan sepeda terawat adalah syarat mutlak tanpa kompromi.',
-      icon: '🛡️',
+      icon: '01',
     },
     {
       title: 'Solidaritas Komunitas',
       desc: '"No One Left Behind." Kami saling menunggu, saling berbagi bekal dan pompa, serta mendukung rekan yang kelelahan.',
-      icon: '🤝',
+      icon: '02',
     },
     {
       title: 'Leave No Trace',
       desc: 'Menghormati alam bebas dengan tidak membuang sampah sachet gel/minuman dan tidak merusak vegetasi di jalur konservasi.',
-      icon: '🌿',
+      icon: '03',
     },
     {
       title: 'Inklusivitas Terbuka',
       desc: 'Terbuka bagi semua orang, segala jenis sepeda—dari road bike karbon termutakhir hingga sepeda lipat dan jengki tua.',
-      icon: '🚲',
+      icon: '04',
     },
     {
       title: 'Apresiasi Budaya Lokal',
       desc: 'Menghidupkan warung warga di pelosok desa, menyapa penduduk lokal dengan ramah, dan belajar kearifan nusantara.',
-      icon: '🏡',
+      icon: '05',
     },
     {
       title: 'Eksplorasi Tanpa Batas',
       desc: 'Mendorong pesepeda keluar dari zona nyaman rute perkotaan untuk menemukan keelokan bukit, danau, dan pantai.',
-      icon: '🧭',
+      icon: '06',
     },
   ];
 
@@ -117,7 +117,7 @@ export default function AboutSection({ onExploreRoutes }) {
               className="bg-white rounded-2xl p-6 border border-[#244B37]/10 shadow-sm flex flex-col justify-between"
             >
               <div>
-                <span className="text-2xl mb-3 block">{v.icon}</span>
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#78916A]/15 text-[#244B37] text-xs font-extrabold mb-3">{v.icon}</span>
                 <h3 className="text-lg font-bold text-[#183426] mb-2">{v.title}</h3>
                 <p className="text-xs text-[#292D28]/75 leading-relaxed">{v.desc}</p>
               </div>

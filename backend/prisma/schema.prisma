@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Route {
+  id               String   @id @default(cuid())
+  nama             String   @unique
+  kategori         String
+  kategoriLabel    String
+  lokasi           String
+  kondisi          String
+  jarak            Float
+  elevasi          Int
+  durasi           String
+  kesulitan        String
+  kesulitanLabel   String
+  rekomendasi      String
+  foto             String
+  deskripsi        String
+  ringkasanLengkap String?
+  waktuTerbaik     String?
+  elevasiMaks      String?
+  permukaan        Json?
+  checkpoints      Json?
+  terverifikasi    Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("routes")
+}

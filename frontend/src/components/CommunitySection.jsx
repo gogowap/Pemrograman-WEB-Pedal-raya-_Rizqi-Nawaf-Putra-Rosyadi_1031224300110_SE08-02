@@ -5,18 +5,18 @@ const CHAT_STORAGE_KEY = 'pedalraya-community-chats';
 const CHAT_NAME_KEY = 'pedalraya-chat-name';
 
 const AUTO_REPLIES = [
-  'Siap, noted! Nanti detailnya kami info di grup ya 👍',
-  'Mantap! Jangan lupa bawa air minum, helm, dan ban serep 🚴',
+  'Siap, noted! Nanti detailnya kami info di grup ya.',
+  'Mantap! Jangan lupa bawa air minum, helm, dan ban serep.',
   'Boleh banget ikut, semua level diterima di sini.',
   'Titik kumpul dan jam start biasanya kami umumkan sehari sebelumnya.',
 ];
 
 // Pesan pembuka tiap komunitas (contoh/demo)
 const seedChat = (c) => [
-  { id: `${c.id}-s1`, sender: 'Road Captain', mine: false, time: '06.12', text: `Selamat datang di ruang obrolan ${c.nama}! 👋` },
+  { id: `${c.id}-s1`, sender: 'Road Captain', mine: false, time: '06.12', text: `Selamat datang di ruang obrolan ${c.nama}!` },
   { id: `${c.id}-s2`, sender: 'Rina', mine: false, time: '06.15', text: `Jadwal rutin kita: ${c.jadwal}. Titik kumpul diumumkan di sini ya.` },
   { id: `${c.id}-s3`, sender: 'Dimas', mine: false, time: '06.20', text: 'Pemula boleh ikut? Sepeda saya masih standar.' },
-  { id: `${c.id}-s4`, sender: 'Road Captain', mine: false, time: '06.22', text: 'Boleh banget, no one left behind. Bawa air, helm, dan ban serep ya 🚴' },
+  { id: `${c.id}-s4`, sender: 'Road Captain', mine: false, time: '06.22', text: 'Boleh banget, no one left behind. Bawa air, helm, dan ban serep ya.' },
 ];
 
 const nowTime = () =>
@@ -177,7 +177,7 @@ export default function CommunitySection() {
 
       {successBanner && (
         <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs font-semibold flex items-center justify-between">
-          <span>🎉 {successBanner}</span>
+          <span>{successBanner}</span>
           <button onClick={() => setSuccessBanner('')} className="font-bold ml-2">✕</button>
         </div>
       )}
@@ -238,9 +238,8 @@ export default function CommunitySection() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Cari nama komunitas atau kota..."
-              className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#244B37]/20 bg-white text-xs text-[#292D28] focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-3.5 py-2 rounded-xl border border-[#244B37]/20 bg-white text-xs text-[#292D28] focus:outline-none focus:ring-2 focus:ring-[#244B37]"
             />
-            <span className="absolute left-2.5 top-2.5 text-xs text-[#292D28]/40">🔍</span>
           </div>
         </div>
 
@@ -259,7 +258,7 @@ export default function CommunitySection() {
                 </div>
                 <h3 className="text-xl font-bold text-[#183426] mb-2">{c.nama}</h3>
                 <p className="text-xs text-[#292D28]/60 mb-3 flex items-center gap-1.5">
-                  <span>📍 {c.lokasi}</span>
+                  <span>Lokasi: {c.lokasi}</span>
                 </p>
                 <p className="text-sm text-[#292D28]/75 mb-6 leading-relaxed">
                   {c.deskripsi}
@@ -268,8 +267,8 @@ export default function CommunitySection() {
 
               <div className="border-t border-[#244B37]/10 pt-4">
                 <div className="text-xs text-[#292D28]/70 mb-3 space-y-1">
-                  <div>⏰ <strong>Jadwal:</strong> {c.jadwal}</div>
-                  <div>📱 <strong>Instagram:</strong> {c.kontak}</div>
+                  <div><strong>Jadwal:</strong> {c.jadwal}</div>
+                  <div><strong>Instagram:</strong> {c.kontak}</div>
                 </div>
                 <div className="flex flex-col gap-2">
                   <button
@@ -277,7 +276,7 @@ export default function CommunitySection() {
                     onClick={() => setChatCommunity(c)}
                     className="w-full py-2 px-3 rounded-xl text-center text-xs font-bold text-white bg-[#244B37] hover:bg-[#183426] transition-colors cursor-pointer"
                   >
-                    💬 Buka Chat Komunitas
+                    Buka Chat Komunitas
                   </button>
                   <a
                     href={`https://instagram.com`}
@@ -307,7 +306,7 @@ export default function CommunitySection() {
             {/* Header chat */}
             <div className="px-5 py-4 bg-[#244B37] text-white flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="text-base font-bold truncate">💬 {chatCommunity.nama}</h3>
+                <h3 className="text-base font-bold truncate">{chatCommunity.nama}</h3>
                 <span className="text-[11px] text-[#D8C8A6] block truncate">
                   {chatCommunity.anggota} · {chatCommunity.lokasi}
                 </span>

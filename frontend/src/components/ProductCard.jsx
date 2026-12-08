@@ -85,7 +85,7 @@ export default function ProductCard({ product, onSelectProduct, onDeleteProduct,
           </h3>
 
           <span className="text-xs text-[#78916A] block mb-2">
-            📍 {lokasi}
+            {lokasi}
           </span>
 
           <p className="text-xs text-[#292D28]/70 leading-relaxed mb-4 line-clamp-2">

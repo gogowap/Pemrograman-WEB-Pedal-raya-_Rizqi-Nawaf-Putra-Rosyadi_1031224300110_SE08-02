@@ -35,11 +35,11 @@ export default function App() {
     setBackendStatus('checking');
     try {
       const data = await routeApi.getRoutes();
-      if (Array.isArray(data) && data.length > 0) {
+      if (Array.isArray(data)) {
         setRoutes(data);
       }
       setBackendStatus('connected');
-      setToastMessage('🟢 Terhubung ke Backend NestJS (:3000)');
+      setToastMessage('Terhubung ke Backend NestJS (:3000)');
       setTimeout(() => setToastMessage(''), 3000);
     } catch (err) {
       console.warn('Backend NestJS belum aktif, beralih ke in-memory lokal:', err);
@@ -134,10 +134,10 @@ export default function App() {
       setRoutes((prev) => [created, ...prev]);
       setIsAddRouteOpen(false);
       setBackendStatus('connected');
-      setToastMessage(`✓ Berhasil! Rute "${created.nama}" disimpan ke Backend NestJS.`);
+      setToastMessage(`Berhasil! Rute "${created.nama}" disimpan ke Backend NestJS.`);
     } catch (err) {
       // Menangkap ConflictException (nama duplikat) atau ValidationError dari ValidationPipe
-      setToastMessage(`⚠️ Gagal simpan rute: ${err.message}`);
+      setToastMessage(`Gagal simpan rute: ${err.message}`);
       console.error('Error create route:', err);
     }
     setTimeout(() => setToastMessage(''), 5000);
@@ -153,9 +153,9 @@ export default function App() {
       }
       setIsEditingRoute(null);
       setBackendStatus('connected');
-      setToastMessage(`✓ Berhasil! Rute "${updated.nama}" diperbarui di Backend NestJS.`);
+      setToastMessage(`Berhasil! Rute "${updated.nama}" diperbarui di Backend NestJS.`);
     } catch (err) {
-      setToastMessage(`⚠️ Gagal memperbarui rute: ${err.message}`);
+      setToastMessage(`Gagal memperbarui rute: ${err.message}`);
       console.error('Error update route:', err);
     }
     setTimeout(() => setToastMessage(''), 5000);
@@ -175,7 +175,7 @@ export default function App() {
         setSelectedRoute(null);
       }
       setBackendStatus('connected');
-      setToastMessage(`✓ Rute "${rute?.nama || routeId}" berhasil dihapus dari Backend NestJS.`);
+      setToastMessage(`Rute "${rute?.nama || routeId}" berhasil dihapus dari Backend NestJS.`);
     } catch (err) {
       // Fallback lokal jika backend tidak merespons
       setRoutes((prev) => prev.filter((r) => r.id !== routeId));
@@ -215,7 +215,7 @@ export default function App() {
       {/* Global Toast */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 bg-[#183426] text-white px-5 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-3 border border-white/20 animate-fade-in">
-          <span>🚴‍♂️</span>
+          <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
           <span>{toastMessage}</span>
           <button
             onClick={() => setToastMessage('')}
@@ -490,18 +490,18 @@ export default function App() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
                   {[
-                    { label: 'Road Bike', desc: 'Aspal mulus & kecepatan peloton', cat: 'road', icon: '🚴' },
-                    { label: 'Gravel', desc: 'Tanah padat & petualangan alam', cat: 'gravel', icon: '🌲' },
-                    { label: 'MTB', desc: 'Singletrack rimba & tantangan teknikal', cat: 'mtb', icon: '⛰️' },
-                    { label: 'Touring', desc: 'Bikepacking jarak jauh & lintas pulau', cat: 'touring', icon: '🎒' },
-                    { label: 'Leisure', desc: 'Gowes santai kafe & rekreasi kota', cat: 'leisure', icon: '☕' },
+                    { label: 'Road Bike', desc: 'Aspal mulus & kecepatan peloton', cat: 'road', tag: '01' },
+                    { label: 'Gravel', desc: 'Tanah padat & petualangan alam', cat: 'gravel', tag: '02' },
+                    { label: 'MTB', desc: 'Singletrack rimba & tantangan teknikal', cat: 'mtb', tag: '03' },
+                    { label: 'Touring', desc: 'Bikepacking jarak jauh & lintas pulau', cat: 'touring', tag: '04' },
+                    { label: 'Leisure', desc: 'Gowes santai kafe & rekreasi kota', cat: 'leisure', tag: '05' },
                   ].map((item, idx) => (
                     <div
                       key={idx}
                       onClick={() => setActiveTab('routes')}
                       className="bg-white rounded-2xl p-5 border border-[#244B37]/10 hover:border-[#244B37] transition-all cursor-pointer group shadow-sm"
                     >
-                      <span className="text-3xl mb-3 block">{item.icon}</span>
+                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#78916A]/15 text-[#244B37] text-xs font-extrabold mb-3">{item.tag}</span>
                       <h3 className="text-base font-bold text-[#183426] group-hover:text-[#244B37] mb-1">
                         {item.label}
                       </h3>

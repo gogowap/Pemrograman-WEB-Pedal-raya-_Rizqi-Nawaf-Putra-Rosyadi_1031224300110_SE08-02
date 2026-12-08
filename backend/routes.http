@@ -8,6 +8,16 @@ GET {{baseUrl}}/routes
 Accept: application/json
 
 ### --------------------------------------------------------
+### 1b. GET FILTERED ROUTES (Query where: kategori & search)
+GET {{baseUrl}}/routes?kategori=road
+Accept: application/json
+
+### --------------------------------------------------------
+### 1c. GET ROUTE STATS (Query lanjutan: count, sum, avg, groupBy)
+GET {{baseUrl}}/routes/stats
+Accept: application/json
+
+### --------------------------------------------------------
 ### 2. GET SINGLE ROUTE - Mengambil rute berdasarkan ID (Sukses)
 GET {{baseUrl}}/routes/route-1
 Accept: application/json

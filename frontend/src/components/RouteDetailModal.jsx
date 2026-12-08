@@ -272,7 +272,7 @@ export default function RouteDetailModal({ route, onClose, onEditRoute }) {
               {/* Safety Tips */}
               <div className="bg-white rounded-2xl p-6 border border-[#244B37]/15 shadow-sm">
                 <h3 className="text-base font-bold text-[#183426] mb-3 flex items-center gap-2">
-                  <span>🛡️</span> Tips Keselamatan Rute
+                  Tips Keselamatan Rute
                 </h3>
                 <ul className="space-y-3 text-xs text-[#292D28]/80 leading-relaxed">
                   <li className="flex items-start gap-2">
@@ -293,7 +293,7 @@ export default function RouteDetailModal({ route, onClose, onEditRoute }) {
               {/* Interactive Gear Checklist */}
               <div className="bg-white rounded-2xl p-6 border border-[#244B37]/15 shadow-sm">
                 <h3 className="text-base font-bold text-[#183426] mb-3 flex items-center gap-2">
-                  <span>🎒</span> Checklist Perlengkapan Gowes
+                  Checklist Perlengkapan Gowes
                 </h3>
                 <div className="space-y-2 text-xs text-[#292D28]/80">
                   <label className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F6F4ED] cursor-pointer">

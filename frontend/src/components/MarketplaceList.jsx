@@ -88,9 +88,8 @@ export default function MarketplaceList({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari produk, misal: road bike, helm, groupset, jersey..."
-              className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-xs text-[#292D28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-xs text-[#292D28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
             />
-            <span className="absolute left-3 top-3 text-xs text-[#292D28]/40">🔍</span>
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
@@ -133,8 +132,8 @@ export default function MarketplaceList({
       */}
       {products.length === 0 ? (
         <div className="bg-white rounded-3xl p-10 sm:p-14 text-center border-2 border-dashed border-[#244B37]/20 shadow-sm my-6">
-          <div className="w-16 h-16 rounded-2xl bg-[#78916A]/15 text-[#244B37] flex items-center justify-center mx-auto mb-4 text-3xl">
-            📦
+          <div className="w-16 h-16 rounded-2xl bg-[#78916A]/15 text-[#244B37] flex items-center justify-center mx-auto mb-4 text-sm font-bold">
+            0
           </div>
           {/* Exact required conditional rendering statement */}
           <h3 className="text-2xl font-extrabold text-[#183426] mb-2">
@@ -160,8 +159,8 @@ export default function MarketplaceList({
         </div>
       ) : filteredProducts.length === 0 ? (
         <div className="bg-white rounded-3xl p-10 text-center border border-[#244B37]/15 shadow-sm my-6">
-          <div className="w-12 h-12 rounded-xl bg-[#F6F4ED] text-[#78916A] flex items-center justify-center mx-auto mb-3 text-xl">
-            🔍
+          <div className="w-12 h-12 rounded-xl bg-[#F6F4ED] text-[#78916A] flex items-center justify-center mx-auto mb-3 text-xs font-bold">
+            0
           </div>
           <h3 className="text-xl font-bold text-[#183426] mb-1">
             Belum ada data produk jual beli yang cocok
