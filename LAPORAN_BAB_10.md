@@ -15,8 +15,6 @@ Pada Pekan 9, backend **PedalRaya** dibangun menggunakan **NestJS** dengan penyi
 
 ---
 
-## Pembahasan Setiap Tahapan (Instruksi 1 - 6)
-
 ### 1. Persiapan Server PostgreSQL Lokal & Pembuatan Basis Data
 - Server **PostgreSQL 19** (`postgresql-x64-19`) dijalankan secara lokal pada port `5432`.
 - Basis data baru dibuat dengan nama **`pedalraya`**.
