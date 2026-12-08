@@ -336,4 +336,3 @@ Berikut adalah dokumentasi hasil uji coba REST Client dan antarmuka aplikasi ter
 
 ## Informasi Pengumpulan
 - **Link Repository GitHub:** https://github.com/gogowap/Pemrograman-WEB-Pedal-raya-_Rizqi-Nawaf-Putra-Rosyadi_1031224300110_SE08-02.git
-- **Pengumpulan:** LMS Telkom University / Sesuai Instruksi Dosen Pengampu Bab 9.
