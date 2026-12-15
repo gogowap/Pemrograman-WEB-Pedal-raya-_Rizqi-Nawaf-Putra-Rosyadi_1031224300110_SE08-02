@@ -226,7 +226,7 @@ export default function App() {
   };
 
   return (
-    <div className="bg-[#F6F4ED] text-[#292D28] antialiased min-h-screen flex flex-col selection:bg-[#78916A]/20 selection:text-[#183426]">
+    <div className="bg-[#F4F4F4] text-[#0A0A0A] antialiased min-h-screen flex flex-col selection:bg-[#8BFF00] selection:text-[#0A0A0A]">
       
       {/* Komponen Header */}
       <Header
@@ -241,12 +241,12 @@ export default function App() {
 
       {/* Global Toast */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#183426] text-white px-5 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-3 border border-white/20 animate-fade-in">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+        <div className="fixed bottom-6 right-6 z-50 bg-[#0A0A0A] text-white px-5 py-3 shadow-2xl text-xs font-mono font-semibold flex items-center gap-3 border-2 border-[#8BFF00] animate-fade-in">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#8BFF00] shrink-0" aria-hidden="true" />
           <span>{toastMessage}</span>
           <button
             onClick={() => setToastMessage('')}
-            className="text-white/60 hover:text-white font-bold ml-2 cursor-pointer"
+            className="text-white/60 hover:text-[#8BFF00] font-bold ml-2 cursor-pointer"
           >
             ✕
           </button>
@@ -261,85 +261,147 @@ export default function App() {
             ======================================================== */}
         {activeTab === 'beranda' && (
           <div>
-            {/* Hero Section */}
-            <section className="relative pt-6 pb-16 lg:py-20 overflow-hidden">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-                  
-                  {/* Left Column */}
-                  <div className="lg:col-span-6 flex flex-col justify-center">
-                    <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#78916A] uppercase mb-4">
-                      <span>Ekspedisi Bersepeda Indonesia</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Komunitas Terbuka</span>
+            {/* Hero Section - Editorial Sport Brutalist */}
+            <section className="relative bg-white border-b border-[#0A0A0A]/15 overflow-hidden">
+              <div className="max-w-7xl mx-auto">
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+
+                  {/* Top-Left & Center Acid Lime Block */}
+                  <div className="lg:col-span-7 bg-[#8BFF00] text-[#0A0A0A] p-8 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-b lg:border-r border-[#0A0A0A]/15">
+                    <div className="md:col-span-5 space-y-5">
+                      <span className="text-xs font-mono font-bold uppercase tracking-widest block">
+                        Ekspedisi Bersepeda
+                      </span>
+                      <p className="text-xs font-mono leading-relaxed text-[#0A0A0A]/85">
+                        Platform kurasi rute gowes, lapak komunitas, titik singgah, dan panduan keselamatan pesepeda Indonesia.
+                      </p>
+                      <div className="flex flex-wrap items-center gap-4 pt-1">
+                        <button
+                          onClick={() => setActiveTab('routes')}
+                          className="px-5 py-2.5 bg-[#0A0A0A] text-white hover:bg-white hover:text-[#0A0A0A] font-mono text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          Jelajahi Rute
+                        </button>
+                        <span className="font-mono text-xl font-bold tracking-tight">
+                          &gt; {String(routes.length).padStart(2, '0')}
+                        </span>
+                      </div>
+                      <div>
+                        <button
+                          onClick={() => setActiveTab('marketplace')}
+                          className="text-xs font-mono font-bold underline underline-offset-4 hover:opacity-75 cursor-pointer"
+                        >
+                          Buka Lapak Jual Beli ({products.length}) →
+                        </button>
+                      </div>
                     </div>
 
-                    <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.15] font-extrabold text-[#183426] tracking-tight mb-6">
-                      Temukan Jalan Baru. Rasakan Petualangan.
-                    </h1>
+                    <div className="md:col-span-7">
+                      <h1 className="text-5xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight leading-none text-[#0A0A0A] mb-4">
+                        PedalRaya
+                      </h1>
+                      <p className="font-mono text-lg sm:text-xl text-[#0A0A0A]/90 leading-snug">
+                        Temukan Jalan Baru.
+                        <span className="block text-sm mt-1 text-[#0A0A0A]/75">
+                          Road Bike · Gravel · MTB · Touring
+                        </span>
+                      </p>
+                    </div>
+                  </div>
 
-                    <p className="text-lg text-[#292D28]/80 leading-relaxed mb-8 max-w-xl">
-                      PedalRaya adalah platform bagi para pesepeda untuk menemukan rute baru, terhubung dengan komunitas, mencari perlengkapan gowes di lapak jual beli, serta mendapatkan panduan keselamatan.
-                    </p>
+                  {/* Top-Right Photo Extension (Desktop) */}
+                  <div className="lg:col-span-5 relative min-h-[340px] lg:min-h-[420px] bg-[#141414] overflow-hidden border-b border-[#0A0A0A]/15">
+                    <img
+                      src="/assets/images/pexels-run-ffwpu-5687405.jpg"
+                      alt="Pesepeda melintasi jalan pegunungan saat matahari terbit"
+                      className="w-full h-full object-cover grayscale contrast-125"
+                    />
+                    <div className="absolute right-0 top-6 bottom-6 w-2.5 bg-[#8BFF00]" />
+                    <div className="absolute bottom-4 left-4 right-6 bg-[#0A0A0A]/85 text-white p-3.5 border-l-4 border-[#8BFF00]">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#8BFF00] block">
+                        Rute Pilihan
+                      </span>
+                      <p className="text-xs font-bold mt-0.5">
+                        Tanjakan Kaldera Rinjani · 1.150 m
+                      </p>
+                    </div>
+                  </div>
 
-                    <div className="flex flex-wrap items-center gap-4 mb-10">
-                      <button
-                        onClick={() => setActiveTab('routes')}
-                        className="px-6 py-3.5 rounded-xl text-base font-bold text-white bg-[#244B37] hover:bg-[#183426] transition-all shadow-md hover:shadow-lg whitespace-nowrap cursor-pointer"
-                      >
-                        Jelajahi Rute ({routes.length})
-                      </button>
-                      <button
-                        onClick={() => setActiveTab('marketplace')}
-                        className="px-6 py-3.5 rounded-xl text-base font-bold text-[#244B37] bg-white border border-[#244B37]/20 hover:bg-[#78916A]/10 transition-all whitespace-nowrap cursor-pointer"
-                      >
-                        Lapak Jual Beli ({products.length})
-                      </button>
+                  {/* Bottom-Left Rules / Metrics Panel */}
+                  <div className="lg:col-span-4 bg-[#F4F4F4] p-8 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#0A0A0A]/15 space-y-5">
+                    <div>
+                      <h2 className="text-lg font-mono font-bold text-[#0A0A0A]">
+                        Statistik &amp; Aturan
+                      </h2>
+                      <p className="text-xs font-mono text-[#525252] mt-1">
+                        Data langsung dari PostgreSQL &amp; komunitas terbuka.
+                      </p>
                     </div>
 
-                    {/* Unboxed Metrics Strip */}
-                    <div className="pt-6 border-t border-[#244B37]/15 flex flex-wrap items-center gap-6 text-sm text-[#292D28]/70">
-                      <div>
-                        <span className="font-bold text-[#183426] text-lg tabular-nums">
-                          {routes.reduce((acc, r) => acc + (Number(r.jarak) || 0), 0)}+ km
-                        </span>
-                        <span className="block text-xs text-[#78916A]">Total Jarak Rute</span>
+                    <div className="space-y-4 font-mono">
+                      <div className="flex items-start gap-3">
+                        <span className="w-3 h-3 rounded-full border-[2.5px] border-[#8BFF00] mt-1 shrink-0" />
+                        <div>
+                          <strong className="text-xs font-bold text-[#0A0A0A] block">
+                            Total Jarak Rute
+                          </strong>
+                          <span className="text-xs text-[#525252] tabular-nums">
+                            {routes.reduce((acc, r) => acc + (Number(r.jarak) || 0), 0)}+ km terkurasi
+                          </span>
+                        </div>
                       </div>
-                      <span className="text-[#244B37]/20 text-xl font-light">|</span>
-                      <div>
-                        <span className="font-bold text-[#183426] text-lg tabular-nums">
-                          {products.length}
-                        </span>
-                        <span className="block text-xs text-[#78916A]">Barang di Lapak</span>
+
+                      <div className="flex items-start gap-3">
+                        <span className="w-3 h-3 rounded-full border-[2.5px] border-[#8BFF00] mt-1 shrink-0" />
+                        <div>
+                          <strong className="text-xs font-bold text-[#0A0A0A] block">
+                            Barang di Lapak
+                          </strong>
+                          <span className="text-xs text-[#525252] tabular-nums">
+                            {products.length} perlengkapan aktif
+                          </span>
+                        </div>
                       </div>
-                      <span className="text-[#244B37]/20 text-xl font-light">|</span>
-                      <div>
-                        <span className="font-bold text-[#183426] text-lg tabular-nums">54</span>
-                        <span className="block text-xs text-[#78916A]">Komunitas Gowes</span>
+
+                      <div className="flex items-start gap-3">
+                        <span className="w-3 h-3 rounded-full border-[2.5px] border-[#8BFF00] mt-1 shrink-0" />
+                        <div>
+                          <strong className="text-xs font-bold text-[#0A0A0A] block">
+                            Komunitas Gowes
+                          </strong>
+                          <span className="text-xs text-[#525252]">
+                            54 grup · No One Left Behind
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Right Column: Hero Visual Asset */}
-                  <div className="lg:col-span-6 relative">
-                    <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-[#244B37]/15 aspect-[16/10] bg-[#e8ede4]">
-                      <img
-                        src="/assets/images/pexels-run-ffwpu-5687405.jpg"
-                        alt="Pesepeda melintasi jalan pegunungan saat matahari terbit"
-                        className="w-full h-full object-cover object-center transform transition-transform duration-700 hover:scale-105"
+                  {/* Bottom-Right Monochrome Track Blueprint Visual */}
+                  <div className="lg:col-span-8 relative min-h-[340px] lg:min-h-[400px] bg-[#1A1A1A] overflow-hidden flex items-center justify-center">
+                    <img
+                      src="/assets/images/Merapi Foothills Classic Loop.jpg"
+                      alt="Lintasan bersepeda pegunungan"
+                      className="absolute inset-0 w-full h-full object-cover grayscale contrast-125 opacity-85"
+                    />
+                    {/* Neon Lime Geometric Overlay */}
+                    <svg
+                      viewBox="0 0 600 200"
+                      className="relative z-10 w-4/5 max-w-lg h-36 opacity-95"
+                      fill="none"
+                    >
+                      <rect x="20" y="20" width="560" height="160" stroke="#8BFF00" strokeWidth="2.5" />
+                      <line x1="300" y1="20" x2="300" y2="180" stroke="#8BFF00" strokeWidth="1.5" />
+                      <line x1="160" y1="20" x2="160" y2="180" stroke="#8BFF00" strokeWidth="1" strokeOpacity="0.6" />
+                      <line x1="440" y1="20" x2="440" y2="180" stroke="#8BFF00" strokeWidth="1" strokeOpacity="0.6" />
+                      <line x1="20" y1="100" x2="580" y2="100" stroke="#8BFF00" strokeWidth="1" strokeOpacity="0.6" />
+                      <path
+                        d="M 20,160 Q 120,140 200,90 T 360,65 T 580,140"
+                        stroke="#8BFF00"
+                        strokeWidth="3"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#183426]/75 via-transparent to-transparent" />
-                      <div className="absolute bottom-6 left-6 right-6 text-white">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-[#D8C8A6] mb-1">
-                          <span>Rute Pilihan Minggu Ini</span>
-                          <span aria-hidden="true">·</span>
-                          <span>Tanjakan Kaldera Rinjani</span>
-                        </div>
-                        <p className="text-sm font-medium text-white/90">
-                          Jalan aspal mulus dengan elevasi 1.150 m dan panorama danau vulkanik spektakuler.
-                        </p>
-                      </div>
-                    </div>
+                    </svg>
+                    <div className="absolute right-0 top-6 bottom-6 w-2.5 bg-[#8BFF00] z-10" />
                   </div>
 
                 </div>
@@ -347,59 +409,59 @@ export default function App() {
             </section>
 
             {/* Quick Search Section */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 mb-16 relative z-20">
-              <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-[#244B37]/10">
-                <div className="mb-4 flex items-center justify-between">
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 mb-14 relative z-20">
+              <div className="bg-white p-6 sm:p-8 border border-[#0A0A0A]/20 shadow-sm">
+                <div className="mb-4 flex items-center justify-between border-b border-[#0A0A0A]/10 pb-3">
                   <div>
-                    <h2 className="text-xl font-bold text-[#183426]">Pencarian Cepat Rute</h2>
-                    <p className="text-xs text-[#292D28]/70">
+                    <h2 className="text-lg font-bold text-[#0A0A0A]">Pencarian Cepat Rute</h2>
+                    <p className="text-xs font-mono text-[#525252]">
                       Temukan jalur bersepeda yang sesuai dengan gaya dan kesiapan Anda
                     </p>
                   </div>
-                  <span className="text-xs font-semibold text-[#78916A] hidden sm:inline-block">
-                    Pencarian Interaktif React State
+                  <span className="text-[11px] font-mono font-bold bg-[#8BFF00] text-[#0A0A0A] px-2.5 py-1 hidden sm:inline-block">
+                    LIVE FILTER
                   </span>
                 </div>
 
                 <form onSubmit={handleHomeSearchSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1.5">
+                    <label className="block text-[11px] font-mono font-bold text-[#0A0A0A] uppercase tracking-wider mb-1.5">
                       Lokasi / Daerah
                     </label>
                     <input
                       type="text"
                       value={homeSearch.lokasi}
                       onChange={(e) => setHomeSearch({ ...homeSearch, lokasi: e.target.value })}
-                      placeholder="Misal: Yogyakarta, Lombok, Bogor..."
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm text-[#292D28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                      placeholder="Yogyakarta, Lombok, Bogor..."
+                      className="w-full px-3.5 py-2.5 border border-[#0A0A0A]/25 bg-[#F4F4F4] text-sm text-[#0A0A0A] focus:bg-white focus:outline-none focus:border-[#0A0A0A]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1.5">
+                    <label className="block text-[11px] font-mono font-bold text-[#0A0A0A] uppercase tracking-wider mb-1.5">
                       Jenis Sepeda
                     </label>
                     <select
                       value={homeSearch.kategori}
                       onChange={(e) => setHomeSearch({ ...homeSearch, kategori: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm text-[#292D28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                      className="w-full px-3.5 py-2.5 border border-[#0A0A0A]/25 bg-[#F4F4F4] text-sm text-[#0A0A0A] focus:bg-white focus:outline-none focus:border-[#0A0A0A]"
                     >
                       <option value="">Semua Kategori</option>
                       <option value="road">Road Bike</option>
                       <option value="gravel">Gravel</option>
                       <option value="mtb">Mountain Bike (MTB)</option>
-                      <option value="touring">Touring & Bikepacking</option>
+                      <option value="touring">Touring &amp; Bikepacking</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1.5">
+                    <label className="block text-[11px] font-mono font-bold text-[#0A0A0A] uppercase tracking-wider mb-1.5">
                       Tingkat Kesulitan
                     </label>
                     <select
                       value={homeSearch.kesulitan}
                       onChange={(e) => setHomeSearch({ ...homeSearch, kesulitan: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm text-[#292D28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                      className="w-full px-3.5 py-2.5 border border-[#0A0A0A]/25 bg-[#F4F4F4] text-sm text-[#0A0A0A] focus:bg-white focus:outline-none focus:border-[#0A0A0A]"
                     >
                       <option value="">Semua Tingkat</option>
                       <option value="mudah">Mudah (Pemula)</option>
@@ -411,7 +473,7 @@ export default function App() {
                   <div className="flex items-end">
                     <button
                       type="submit"
-                      className="w-full py-2.5 px-6 rounded-xl font-bold text-sm text-white bg-[#244B37] hover:bg-[#183426] transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                      className="w-full py-2.5 px-6 font-mono font-bold text-sm text-white bg-[#0A0A0A] hover:bg-[#8BFF00] hover:text-[#0A0A0A] transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <span>Temukan Rute ({routes.length})</span>
                     </button>
@@ -421,36 +483,38 @@ export default function App() {
             </section>
 
             {/* Featured Routes Section */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#78916A] uppercase mb-2">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-[#525252] uppercase mb-2">
+                    <span className="w-2.5 h-2.5 rounded-full border-2 border-[#8BFF00] inline-block" />
                     <span>Kurasi Pilihan</span>
                     <span aria-hidden="true">·</span>
                     <span>Terverifikasi Komunitas</span>
                   </div>
-                  <h2 className="text-3xl font-extrabold text-[#183426] tracking-tight">
+                  <h2 className="text-3xl font-bold text-[#0A0A0A] tracking-tight">
                     Rute Pilihan Petualangan
                   </h2>
-                  <p className="text-sm text-[#292D28]/70 mt-1">
+                  <p className="text-sm text-[#525252] mt-1">
                     Jalur dengan pemandangan terbaik, kondisi jalan jelas, dan titik istirahat aman.
                   </p>
                 </div>
                 <button
                   onClick={() => setActiveTab('routes')}
-                  className="inline-flex items-center gap-2 text-sm font-bold text-[#244B37] hover:text-[#183426] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-2 text-xs font-mono font-bold px-4 py-2 border border-[#0A0A0A] text-[#0A0A0A] hover:bg-[#8BFF00] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>Lihat Semua {routes.length} Rute</span>
                   <span>→</span>
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {routes.slice(0, 3).map((route) => (
                   <RouteCard
                     key={route.id}
                     route={route}
                     onSelectRoute={setSelectedRoute}
+                    onEditRoute={(r) => setIsEditingRoute(r)}
                     onDeleteRoute={handleDeleteRoute}
                     isFavorite={favoriteRoutes.includes(route.id)}
                     onToggleFavorite={handleToggleFavoriteRoute}
@@ -459,26 +523,27 @@ export default function App() {
               </div>
             </section>
 
-            {/* Marketplace Highlights Section (From GitHub Update) */}
-            <section className="bg-white py-16 border-y border-[#244B37]/10">
+            {/* Marketplace Highlights Section */}
+            <section className="bg-white py-16 border-y border-[#0A0A0A]/15">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#78916A] uppercase mb-2">
+                    <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-[#525252] uppercase mb-2">
+                      <span className="w-2.5 h-2.5 rounded-full border-2 border-[#8BFF00] inline-block" />
                       <span>Lapak Komunitas Terbaru</span>
                       <span aria-hidden="true">·</span>
-                      <span>Jual Beli Sepeda & Gear</span>
+                      <span>Jual Beli Sepeda &amp; Gear</span>
                     </div>
-                    <h2 className="text-3xl font-extrabold text-[#183426] tracking-tight">
+                    <h2 className="text-3xl font-bold text-[#0A0A0A] tracking-tight">
                       Lapak Jual Beli Terverifikasi
                     </h2>
-                    <p className="text-sm text-[#292D28]/70 mt-1">
+                    <p className="text-sm text-[#525252] mt-1">
                       Temukan sepeda bekas mulus, komponen groupset, helm, dan perlengkapan dari sesama rekan pesepeda.
                     </p>
                   </div>
                   <button
                     onClick={() => setActiveTab('marketplace')}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-[#244B37] hover:text-[#183426] transition-colors whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-2 text-xs font-mono font-bold px-4 py-2 border border-[#0A0A0A] text-[#0A0A0A] hover:bg-[#8BFF00] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <span>Buka Lapak ({products.length} Barang)</span>
                     <span>→</span>
@@ -504,13 +569,13 @@ export default function App() {
             <section className="py-16">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-2xl mx-auto mb-12">
-                  <span className="text-xs font-bold text-[#78916A] uppercase tracking-wider block mb-1">
+                  <span className="text-xs font-mono font-bold text-[#525252] uppercase tracking-wider block mb-1">
                     Ragam Disiplin
                   </span>
-                  <h2 className="text-3xl font-extrabold text-[#183426]">
+                  <h2 className="text-3xl font-bold text-[#0A0A0A]">
                     Pilih Gaya Bersepeda Favorit Anda
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#292D28]/70 mt-1">
+                  <p className="text-xs sm:text-sm font-mono text-[#525252] mt-1">
                     Setiap disiplin menawarkan sensasi kebebasan dan tantangan yang unik.
                   </p>
                 </div>
@@ -526,13 +591,15 @@ export default function App() {
                     <div
                       key={idx}
                       onClick={() => setActiveTab('routes')}
-                      className="bg-white rounded-2xl p-5 border border-[#244B37]/10 hover:border-[#244B37] transition-all cursor-pointer group shadow-sm"
+                      className="bg-white p-5 border border-[#0A0A0A]/15 hover:border-[#0A0A0A] hover:bg-[#8BFF00] transition-all cursor-pointer group"
                     >
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#78916A]/15 text-[#244B37] text-xs font-extrabold mb-3">{item.tag}</span>
-                      <h3 className="text-base font-bold text-[#183426] group-hover:text-[#244B37] mb-1">
+                      <span className="inline-flex items-center justify-center w-8 h-8 bg-[#0A0A0A] text-[#8BFF00] font-mono text-xs font-bold mb-3">
+                        {item.tag}
+                      </span>
+                      <h3 className="text-base font-bold text-[#0A0A0A] mb-1">
                         {item.label}
                       </h3>
-                      <p className="text-[11px] text-[#292D28]/70 leading-relaxed">
+                      <p className="text-[11px] font-mono text-[#525252] group-hover:text-[#0A0A0A] leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
@@ -552,35 +619,35 @@ export default function App() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               
               {/* Breadcrumb */}
-              <nav className="flex items-center gap-2 text-xs text-[#292D28]/60 mb-6">
+              <nav className="flex items-center gap-2 text-xs font-mono text-[#525252] mb-6">
                 <button
                   onClick={() => setActiveTab('beranda')}
-                  className="hover:text-[#244B37] cursor-pointer"
+                  className="hover:text-[#0A0A0A] cursor-pointer"
                 >
                   Beranda
                 </button>
                 <span>/</span>
-                <span className="text-[#183426] font-semibold">Jual Beli</span>
+                <span className="text-[#0A0A0A] font-bold">Jual Beli</span>
               </nav>
 
               {/* Page Title */}
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 bg-[#8BFF00] p-8 border border-[#0A0A0A]/15">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#78916A] uppercase mb-2">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-[#0A0A0A] uppercase mb-2">
                     <span>Lapak Komunitas</span>
                     <span aria-hidden="true">·</span>
                     <span>Jual Beli Perlengkapan Gowes</span>
                   </div>
-                  <h1 className="text-3xl sm:text-5xl font-extrabold text-[#183426] tracking-tight mb-3">
+                  <h1 className="text-3xl sm:text-5xl font-bold text-[#0A0A0A] tracking-tight mb-3">
                     Lapak Jual Beli PedalRaya
                   </h1>
-                  <p className="text-base text-[#292D28]/80 max-w-2xl leading-relaxed">
+                  <p className="text-sm font-mono text-[#0A0A0A]/80 max-w-2xl leading-relaxed">
                     Cari sepeda, komponen, apparel, dan aksesori dari sesama pesepeda. Transaksi langsung dengan penjual, disarankan bertemu di titik ramah pesepeda.
                   </p>
                 </div>
                 <button
                   onClick={() => setIsAddProductOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#244B37] hover:bg-[#183426] transition-colors shadow-sm whitespace-nowrap shrink-0 self-start lg:self-auto cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 font-mono font-bold text-sm text-white bg-[#0A0A0A] hover:bg-white hover:text-[#0A0A0A] transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto cursor-pointer"
                 >
                   + Pasang Iklan Gratis
                 </button>
@@ -615,27 +682,27 @@ export default function App() {
           <div className="py-10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               
-              <nav className="flex items-center gap-2 text-xs text-[#292D28]/60 mb-6">
+              <nav className="flex items-center gap-2 text-xs font-mono text-[#525252] mb-6">
                 <button
                   onClick={() => setActiveTab('beranda')}
-                  className="hover:text-[#244B37] cursor-pointer"
+                  className="hover:text-[#0A0A0A] cursor-pointer"
                 >
                   Beranda
                 </button>
                 <span>/</span>
-                <span className="text-[#183426] font-semibold">Eksplorasi Rute</span>
+                <span className="text-[#0A0A0A] font-bold">Eksplorasi Rute</span>
               </nav>
 
-              <div className="mb-8">
-                <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#78916A] uppercase mb-2">
+              <div className="mb-8 bg-[#8BFF00] p-8 border border-[#0A0A0A]/15">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-[#0A0A0A] uppercase mb-2">
                   <span>Koleksi Rute Terverifikasi</span>
                   <span aria-hidden="true">·</span>
-                  <span>Outdoor & Nature</span>
+                  <span>Outdoor &amp; Nature</span>
                 </div>
-                <h1 className="text-3xl sm:text-4xl font-extrabold text-[#183426] tracking-tight mb-3">
+                <h1 className="text-3xl sm:text-5xl font-bold text-[#0A0A0A] tracking-tight mb-3">
                   Eksplorasi Rute Bersepeda
                 </h1>
-                <p className="text-base text-[#292D28]/75 max-w-2xl leading-relaxed">
+                <p className="text-sm font-mono text-[#0A0A0A]/80 max-w-2xl leading-relaxed">
                   Pilih jalur petualangan berdasarkan disiplin sepeda Anda. Setiap rute dilengkapi dengan estimasi waktu, profil ketinggian, kondisi aspal/tanah, dan rekomendasi pengalaman.
                 </p>
               </div>

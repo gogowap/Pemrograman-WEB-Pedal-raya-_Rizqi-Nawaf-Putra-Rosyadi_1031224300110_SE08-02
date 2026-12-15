@@ -22,9 +22,9 @@ export default function ProductCard({ product, onSelectProduct, onDeleteProduct,
   }).format(harga);
 
   return (
-    <article className="mk-card bg-white rounded-2xl border border-[#244B37]/10 overflow-hidden flex flex-col group shadow-sm hover:shadow-md transition-all">
+    <article className="mk-card bg-white rounded-none border border-[#0A0A0A]/10 overflow-hidden flex flex-col group shadow-sm hover:shadow-md transition-all">
       {/* Thumbnail + Condition Badge */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#e8ede4] flex items-center justify-center">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#141414] flex items-center justify-center">
         <img
           src={foto}
           alt={nama}
@@ -39,15 +39,15 @@ export default function ProductCard({ product, onSelectProduct, onDeleteProduct,
         <span
           className={`absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-sm ${
             kondisi === 'baru'
-              ? 'bg-[#244B37] text-white'
-              : 'bg-white text-[#183426] border border-[#244B37]/20'
+              ? 'bg-[#0A0A0A] text-white'
+              : 'bg-white text-[#0A0A0A] border border-[#0A0A0A]/20'
           }`}
         >
           {kondisiLabel}
         </span>
 
         {/* Category Label */}
-        <span className="absolute top-3 right-3 text-[11px] font-bold text-[#183426] bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-lg">
+        <span className="absolute top-3 right-3 text-[11px] font-bold text-[#0A0A0A] bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-lg">
           {kategoriLabel}
         </span>
 
@@ -59,7 +59,7 @@ export default function ProductCard({ product, onSelectProduct, onDeleteProduct,
               onToggleFavorite(id);
             }}
             className={`absolute bottom-3 right-3 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer ${
-              isFavorite ? 'bg-red-500 text-white' : 'bg-[#183426]/60 text-white hover:bg-[#183426]'
+              isFavorite ? 'bg-red-500 text-white' : 'bg-[#0A0A0A]/75 text-white hover:bg-[#0A0A0A]'
             }`}
             title="Simpan barang ke favorit"
           >
@@ -71,11 +71,11 @@ export default function ProductCard({ product, onSelectProduct, onDeleteProduct,
       {/* Body Content */}
       <div className="p-5 flex flex-col flex-1 justify-between">
         <div>
-          <strong className="text-xl font-extrabold text-[#183426] block mb-1">
+          <strong className="text-xl font-extrabold text-[#0A0A0A] block mb-1">
             {formattedPrice}
           </strong>
 
-          <h3 className="text-sm font-bold text-[#183426] leading-snug mb-1.5">
+          <h3 className="text-sm font-bold text-[#0A0A0A] leading-snug mb-1.5">
             <button
               onClick={() => onSelectProduct(product)}
               className="hover:underline text-left cursor-pointer line-clamp-2"
@@ -84,21 +84,21 @@ export default function ProductCard({ product, onSelectProduct, onDeleteProduct,
             </button>
           </h3>
 
-          <span className="text-xs text-[#78916A] block mb-2">
+          <span className="text-xs text-[#525252] block mb-2">
             {lokasi}
           </span>
 
-          <p className="text-xs text-[#292D28]/70 leading-relaxed mb-4 line-clamp-2">
+          <p className="text-xs text-[#525252] leading-relaxed mb-4 line-clamp-2">
             {deskripsi}
           </p>
         </div>
 
         {/* Footer info & Actions */}
-        <div className="pt-3 border-t border-[#244B37]/10">
-          <div className="flex items-center justify-between text-[11px] text-[#292D28]/60 mb-3">
+        <div className="pt-3 border-t border-[#0A0A0A]/10">
+          <div className="flex items-center justify-between text-[11px] text-[#525252] mb-3">
             <span className="truncate">Penjual: <strong>{penjual || 'Anggota PedalRaya'}</strong></span>
             {terverifikasi && (
-              <span className="font-bold text-[#244B37] bg-[#78916A]/15 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">
+              <span className="font-bold text-[#0A0A0A] bg-[#8BFF00]/25 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">
                 ✓ Terverifikasi
               </span>
             )}
@@ -108,7 +108,7 @@ export default function ProductCard({ product, onSelectProduct, onDeleteProduct,
             {onDeleteProduct && (
               <button
                 onClick={() => onDeleteProduct(id)}
-                className="py-1.5 px-2.5 rounded-xl text-xs text-red-600 hover:bg-red-50 border border-red-200 transition-colors cursor-pointer"
+                className="py-1.5 px-2.5 rounded-none text-xs text-red-600 hover:bg-red-50 border border-red-200 transition-colors cursor-pointer"
                 title="Hapus produk dari lapak"
               >
                 Hapus
@@ -116,7 +116,7 @@ export default function ProductCard({ product, onSelectProduct, onDeleteProduct,
             )}
             <button
               onClick={() => onSelectProduct(product)}
-              className="py-2 px-4 rounded-xl text-xs font-bold text-white bg-[#244B37] hover:bg-[#183426] transition-colors shadow-sm cursor-pointer whitespace-nowrap ml-auto"
+              className="py-2 px-4 rounded-none text-xs font-bold text-white bg-[#0A0A0A] hover:bg-[#0A0A0A] transition-colors shadow-sm cursor-pointer whitespace-nowrap ml-auto"
             >
               Lihat Detail →
             </button>

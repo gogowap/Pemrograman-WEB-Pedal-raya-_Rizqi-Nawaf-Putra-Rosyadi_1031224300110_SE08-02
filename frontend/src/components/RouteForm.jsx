@@ -145,23 +145,23 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#183426]/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-2xl w-full border border-[#244B37]/15 shadow-2xl relative my-8">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#0A0A0A]/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white rounded-none p-6 sm:p-8 max-w-2xl w-full border border-[#0A0A0A]/15 shadow-2xl relative my-8">
         
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#244B37]/10 mb-6">
+        <div className="flex items-center justify-between pb-4 border-b border-[#0A0A0A]/10 mb-6">
           <div>
-            <span className="text-xs font-bold text-[#78916A] uppercase tracking-wider block mb-1">
+            <span className="text-xs font-bold text-[#525252] uppercase tracking-wider block mb-1">
               {isEditMode ? 'REST API: HTTP PATCH' : 'REST API: HTTP POST'}
             </span>
-            <h2 className="text-2xl font-extrabold text-[#183426]">
+            <h2 className="text-2xl font-extrabold text-[#0A0A0A]">
               {isEditMode ? 'Ubah / Edit Rute Bersepeda' : 'Tambah Rute Bersepeda Baru'}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-[#F6F4ED] hover:bg-[#244B37]/10 text-[#292D28] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full bg-[#F4F4F4] hover:bg-[#0A0A0A]/10 text-[#0A0A0A] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Tutup modal"
           >
             ✕
@@ -169,7 +169,7 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
         </div>
 
         {errorMsg && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-center justify-between">
+          <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-none flex items-center justify-between">
             <span>{errorMsg}</span>
             <button onClick={() => setErrorMsg('')} className="font-bold ml-2">✕</button>
           </div>
@@ -178,7 +178,7 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
         {/* Controlled Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
               Nama Rute *
             </label>
             <input
@@ -187,20 +187,20 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
               value={formData.nama}
               onChange={handleChange}
               placeholder="Contoh: Lingkar Jalur Pinus Mangunan"
-              className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Kategori Rute *
               </label>
               <select
                 name="kategori"
                 value={formData.kategori}
                 onChange={handleChange}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               >
                 <option value="road">Road Bike</option>
                 <option value="gravel">Gravel & All-Road</option>
@@ -211,14 +211,14 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Tingkat Kesulitan *
               </label>
               <select
                 name="kesulitan"
                 value={formData.kesulitan}
                 onChange={handleChange}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               >
                 <option value="mudah">Mudah (Pemula / Santai)</option>
                 <option value="menengah">Menengah</option>
@@ -228,7 +228,7 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
               Lokasi / Daerah *
             </label>
             <input
@@ -237,13 +237,13 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
               value={formData.lokasi}
               onChange={handleChange}
               placeholder="Contoh: Dlingo, Bantul, DI Yogyakarta"
-              className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Jarak (km) *
               </label>
               <input
@@ -254,12 +254,12 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
                 value={formData.jarak}
                 onChange={handleChange}
                 placeholder="Misal: 42.5"
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Elevasi (meter)
               </label>
               <input
@@ -269,12 +269,12 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
                 value={formData.elevasi}
                 onChange={handleChange}
                 placeholder="Misal: 650"
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Estimasi Durasi
               </label>
               <input
@@ -283,14 +283,14 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
                 value={formData.durasi}
                 onChange={handleChange}
                 placeholder="Misal: 2.5 Jam"
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Kondisi Permukaan Jalan
               </label>
               <input
@@ -299,12 +299,12 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
                 value={formData.kondisi}
                 onChange={handleChange}
                 placeholder="Misal: Aspal Halus & Tanah Padat"
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Rekomendasi Ban / Gear
               </label>
               <input
@@ -313,13 +313,13 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
                 value={formData.rekomendasi}
                 onChange={handleChange}
                 placeholder="Misal: Rekomendasi Ban 38-45c"
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-2">
               Pilih Foto Ilustrasi Rute
             </label>
             <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
@@ -330,19 +330,19 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
                   onClick={() => setFormData((prev) => ({ ...prev, foto: p.url }))}
                   className={`aspect-video rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
                     formData.foto === p.url
-                      ? 'border-[#244B37] ring-2 ring-[#244B37]/30 scale-105'
+                      ? 'border-[#0A0A0A] ring-2 ring-[#8BFF00] scale-105'
                       : 'border-transparent opacity-60 hover:opacity-100'
                   }`}
                   title={p.label}
                 >
-                  <img src={p.url} alt={p.label} className="w-full h-full object-cover" />
+                  <img src={p.url} alt={p.label} className="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-500" />
                 </button>
               ))}
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
               Deskripsi Singkat Rute
             </label>
             <textarea
@@ -351,22 +351,22 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
               onChange={handleChange}
               rows="3"
               placeholder="Ceritakan gambaran rute, pemandangan yang dilewati, dan tips penting bagi pesepeda..."
-              className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
             ></textarea>
           </div>
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#244B37]/10">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#0A0A0A]/10">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold text-[#292D28] bg-[#F6F4ED] hover:bg-[#244B37]/10 transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-none text-xs font-bold text-[#0A0A0A] bg-[#F4F4F4] hover:bg-[#0A0A0A]/10 transition-colors cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-[#244B37] hover:bg-[#183426] transition-colors shadow-sm cursor-pointer"
+              className="px-6 py-2.5 rounded-none text-xs font-bold text-white bg-[#0A0A0A] hover:bg-[#0A0A0A] transition-colors shadow-sm cursor-pointer"
             >
               {isEditMode ? '✓ Simpan Perubahan Rute' : '+ Tambah Rute ke Koleksi'}
             </button>

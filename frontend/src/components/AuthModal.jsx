@@ -72,22 +72,22 @@ export default function AuthModal({ onClose, onAuthSuccess }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[60] overflow-y-auto bg-[#183426]/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full border border-[#244B37]/15 shadow-2xl relative my-8">
+    <div className="fixed inset-0 z-[60] overflow-y-auto bg-[#0A0A0A]/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white p-6 sm:p-8 max-w-md w-full border-2 border-[#0A0A0A] shadow-2xl relative my-8">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#244B37]/10 mb-6">
+        <div className="flex items-center justify-between pb-4 border-b border-[#0A0A0A]/15 mb-6">
           <div>
-            <span className="text-xs font-bold text-[#78916A] uppercase tracking-wider block mb-1">
+            <span className="text-[11px] font-mono font-bold bg-[#8BFF00] text-[#0A0A0A] px-2 py-0.5 uppercase tracking-wider inline-block mb-1">
               JWT Authentication
             </span>
-            <h2 className="text-2xl font-extrabold text-[#183426]">
+            <h2 className="text-2xl font-bold text-[#0A0A0A]">
               {mode === 'login' ? 'Masuk ke PedalRaya' : 'Daftar Akun Baru'}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-[#F6F4ED] hover:bg-[#244B37]/10 text-[#292D28] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 bg-[#F4F4F4] hover:bg-[#8BFF00] text-[#0A0A0A] flex items-center justify-center transition-colors cursor-pointer font-bold"
             aria-label="Tutup modal"
           >
             ✕
@@ -95,14 +95,14 @@ export default function AuthModal({ onClose, onAuthSuccess }) {
         </div>
 
         {/* Mode Tabs */}
-        <div className="grid grid-cols-2 gap-2 mb-6 bg-[#F6F4ED] p-1 rounded-xl">
+        <div className="grid grid-cols-2 gap-2 mb-6 bg-[#F4F4F4] p-1 border border-[#0A0A0A]/15">
           <button
             type="button"
             onClick={() => switchMode('login')}
-            className={`py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`py-2 font-mono text-xs font-bold transition-colors cursor-pointer ${
               mode === 'login'
-                ? 'bg-[#244B37] text-white shadow-sm'
-                : 'text-[#292D28]/70 hover:text-[#244B37]'
+                ? 'bg-[#0A0A0A] text-[#8BFF00]'
+                : 'text-[#525252] hover:text-[#0A0A0A]'
             }`}
           >
             Masuk
@@ -110,10 +110,10 @@ export default function AuthModal({ onClose, onAuthSuccess }) {
           <button
             type="button"
             onClick={() => switchMode('register')}
-            className={`py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`py-2 font-mono text-xs font-bold transition-colors cursor-pointer ${
               mode === 'register'
-                ? 'bg-[#244B37] text-white shadow-sm'
-                : 'text-[#292D28]/70 hover:text-[#244B37]'
+                ? 'bg-[#0A0A0A] text-[#8BFF00]'
+                : 'text-[#525252] hover:text-[#0A0A0A]'
             }`}
           >
             Daftar
@@ -143,7 +143,7 @@ export default function AuthModal({ onClose, onAuthSuccess }) {
                 value={formData.nama}
                 onChange={handleChange}
                 placeholder="Contoh: Rizqi Nawaf"
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 border border-[#0A0A0A]/25 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:border-[#0A0A0A]"
               />
             </div>
           )}
@@ -158,7 +158,7 @@ export default function AuthModal({ onClose, onAuthSuccess }) {
               value={formData.email}
               onChange={handleChange}
               placeholder="nama@email.com"
-              className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-4 py-2.5 border border-[#0A0A0A]/25 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:border-[#0A0A0A]"
             />
           </div>
 
@@ -172,14 +172,14 @@ export default function AuthModal({ onClose, onAuthSuccess }) {
               value={formData.password}
               onChange={handleChange}
               placeholder="Minimal 6 karakter"
-              className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-4 py-2.5 border border-[#0A0A0A]/25 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:border-[#0A0A0A]"
             />
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3 rounded-xl text-sm font-bold text-white bg-[#244B37] hover:bg-[#183426] transition-all shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full py-3 font-mono text-sm font-bold text-white bg-[#0A0A0A] hover:bg-[#8BFF00] hover:text-[#0A0A0A] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isSubmitting
               ? 'Memproses...'

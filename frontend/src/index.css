@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --color-forest: #244b37;
-  --color-forest-dark: #183426;
-  --color-sage: #78916a;
-  --color-offwhite: #f6f4ed;
-  --color-charcoal: #292d28;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-volt: #8bff00;
+  --color-volt-hover: #7ae600;
+  --color-ink: #0a0a0a;
+  --color-surface: #f4f4f4;
 }
 
 body {
-  @apply bg-offwhite text-charcoal antialiased;
+  @apply bg-[#F4F4F4] text-[#0A0A0A] antialiased font-sans;
 }

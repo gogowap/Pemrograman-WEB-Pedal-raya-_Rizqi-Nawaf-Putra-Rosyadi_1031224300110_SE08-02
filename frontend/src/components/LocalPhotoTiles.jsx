@@ -64,7 +64,7 @@ export default function LocalPhotoTiles({ uploadedPhoto, selected, onUpload, onS
         type="button"
         onClick={() => inputRef.current?.click()}
         title="Unggah foto dari perangkat"
-        className="rounded-xl aspect-[4/3] border-2 border-dashed border-[#244B37]/40 bg-[#F6F4ED] text-[#244B37] hover:bg-[#244B37]/5 flex flex-col items-center justify-center gap-0.5 p-1 transition-colors cursor-pointer"
+        className="rounded-none aspect-[4/3] border-2 border-dashed border-[#0A0A0A]/35 bg-[#F4F4F4] text-[#0A0A0A] hover:bg-[#0A0A0A]/5 flex flex-col items-center justify-center gap-0.5 p-1 transition-colors cursor-pointer"
       >
         <span className="text-base font-bold leading-none">+</span>
         <span className="text-[10px] font-bold leading-tight text-center">Unggah foto</span>
@@ -74,14 +74,14 @@ export default function LocalPhotoTiles({ uploadedPhoto, selected, onUpload, onS
           type="button"
           onClick={onSelect}
           title="Foto unggahan kamu"
-          className={`relative rounded-xl overflow-hidden aspect-[4/3] border-2 transition-all cursor-pointer ${
+          className={`relative rounded-none overflow-hidden aspect-[4/3] border-2 transition-all cursor-pointer ${
             selected
-              ? 'border-[#244B37] ring-2 ring-[#244B37]/40 scale-105'
+              ? 'border-[#0A0A0A] ring-2 ring-[#8BFF00] scale-105'
               : 'border-transparent opacity-70 hover:opacity-100'
           }`}
         >
           <img src={uploadedPhoto} alt="Foto unggahan" className="w-full h-full object-cover" />
-          <span className="absolute bottom-0 inset-x-0 bg-[#183426]/80 text-white text-[9px] font-bold py-0.5 text-center">
+          <span className="absolute bottom-0 inset-x-0 bg-[#0A0A0A]/85 text-white text-[9px] font-bold py-0.5 text-center">
             Foto kamu
           </span>
         </button>

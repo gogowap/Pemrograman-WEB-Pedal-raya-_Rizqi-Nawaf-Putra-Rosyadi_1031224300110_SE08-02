@@ -4,29 +4,23 @@ export default function Footer({ setActiveTab }) {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#183426] text-white pt-16 pb-12 border-t border-white/10 mt-20">
+    <footer className="bg-[#0A0A0A] text-white pt-16 pb-12 border-t-4 border-[#8BFF00] mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/15">
           
           {/* Brand info */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-2.5 text-xl font-bold">
-              <span className="w-10 h-10 rounded-xl bg-[#244B37] text-white flex items-center justify-center border border-white/20">
-                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="18.5" cy="17.5" r="3.5" />
-                  <circle cx="5.5" cy="17.5" r="3.5" />
-                  <circle cx="15" cy="5" r="1" />
-                  <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
-                </svg>
-              </span>
-              <span className="text-xl font-extrabold tracking-tight">
-                Pedal<span className="text-[#D8C8A6]">Raya</span>
-              </span>
+            <div className="inline-flex items-center bg-white px-3 py-1.5 border border-white/20">
+              <img
+                src="/assets/images/logo-pedalraya.png"
+                alt="PedalRaya - Aplikasi Sepeda"
+                className="h-12 w-auto object-contain"
+              />
             </div>
-            <p className="text-xs text-white/75 leading-relaxed max-w-sm">
+            <p className="text-xs font-mono text-white/70 leading-relaxed max-w-sm">
               Platform komunitas, lapak jual beli, dan petualangan pesepeda di seluruh Indonesia. Menemukan rute baru, terhubung dengan komunitas, dan mengedepankan keselamatan bersepeda.
             </p>
-            <div className="flex items-center gap-3 text-xs text-[#D8C8A6]">
+            <div className="flex items-center gap-3 text-xs font-mono text-[#8BFF00]">
               <span>#FindYourRoute</span>
               <span>·</span>
               <span>#MeetYourPeople</span>
@@ -37,17 +31,17 @@ export default function Footer({ setActiveTab }) {
 
           {/* Quick Links 1: Rute & Lapak */}
           <div>
-            <h4 className="text-xs font-bold text-[#D8C8A6] uppercase tracking-wider mb-4">
+            <h4 className="text-xs font-mono font-bold text-[#8BFF00] uppercase tracking-wider mb-4">
               Eksplorasi & Lapak
             </h4>
-            <ul className="space-y-2 text-xs text-white/80">
+            <ul className="space-y-2 text-xs font-mono text-white/75">
               <li>
                 <button
                   onClick={() => {
                     setActiveTab('routes');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="hover:text-white transition-colors cursor-pointer"
+                  className="hover:text-[#8BFF00] transition-colors cursor-pointer"
                 >
                   Semua Rute Gowes
                 </button>
@@ -58,7 +52,7 @@ export default function Footer({ setActiveTab }) {
                     setActiveTab('marketplace');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="hover:text-white transition-colors cursor-pointer font-bold text-[#D8C8A6]"
+                  className="hover:text-[#8BFF00] transition-colors cursor-pointer font-bold text-white"
                 >
                   Lapak Jual Beli Sepeda
                 </button>
@@ -69,7 +63,7 @@ export default function Footer({ setActiveTab }) {
                     setActiveTab('routes');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="hover:text-white transition-colors cursor-pointer"
+                  className="hover:text-[#8BFF00] transition-colors cursor-pointer"
                 >
                   Gravel & All-Road
                 </button>
@@ -80,7 +74,7 @@ export default function Footer({ setActiveTab }) {
                     setActiveTab('routes');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="hover:text-white transition-colors cursor-pointer"
+                  className="hover:text-[#8BFF00] transition-colors cursor-pointer"
                 >
                   Mountain Bike (MTB)
                 </button>
@@ -90,17 +84,17 @@ export default function Footer({ setActiveTab }) {
 
           {/* Quick Links 2: Komunitas & Spots */}
           <div>
-            <h4 className="text-xs font-bold text-[#D8C8A6] uppercase tracking-wider mb-4">
+            <h4 className="text-xs font-mono font-bold text-[#8BFF00] uppercase tracking-wider mb-4">
               Komunitas & Event
             </h4>
-            <ul className="space-y-2 text-xs text-white/80">
+            <ul className="space-y-2 text-xs font-mono text-white/75">
               <li>
                 <button
                   onClick={() => {
                     setActiveTab('community');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="hover:text-white transition-colors cursor-pointer"
+                  className="hover:text-[#8BFF00] transition-colors cursor-pointer"
                 >
                   Direktori Komunitas
                 </button>
@@ -111,9 +105,9 @@ export default function Footer({ setActiveTab }) {
                     setActiveTab('events');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="hover:text-white transition-colors cursor-pointer"
+                  className="hover:text-[#8BFF00] transition-colors cursor-pointer"
                 >
-                  Kalender Event 2026
+                  Jadwal & Agenda
                 </button>
               </li>
               <li>
@@ -122,7 +116,7 @@ export default function Footer({ setActiveTab }) {
                     setActiveTab('spots');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="hover:text-white transition-colors cursor-pointer"
+                  className="hover:text-[#8BFF00] transition-colors cursor-pointer"
                 >
                   Titik Ramah Pesepeda
                 </button>
@@ -133,68 +127,50 @@ export default function Footer({ setActiveTab }) {
                     setActiveTab('safety');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="hover:text-white transition-colors cursor-pointer"
+                  className="hover:text-[#8BFF00] transition-colors cursor-pointer"
                 >
-                  Pusat Keselamatan
+                  Panduan Keselamatan
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* About & Values */}
+          {/* Quick Links 3: Info */}
           <div>
-            <h4 className="text-xs font-bold text-[#D8C8A6] uppercase tracking-wider mb-4">
-              PedalRaya
+            <h4 className="text-xs font-mono font-bold text-[#8BFF00] uppercase tracking-wider mb-4">
+              Tentang Kami
             </h4>
-            <ul className="space-y-2 text-xs text-white/80">
+            <ul className="space-y-2 text-xs font-mono text-white/75">
               <li>
                 <button
                   onClick={() => {
                     setActiveTab('about');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="hover:text-white transition-colors cursor-pointer"
+                  className="hover:text-[#8BFF00] transition-colors cursor-pointer"
                 >
-                  Visi & Misi Kami
+                  Manifesto & Visi
                 </button>
               </li>
               <li>
-                <button
-                  onClick={() => {
-                    setActiveTab('about');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  Komitmen Leave No Trace
-                </button>
+                <a href="mailto:halo@pedalraya.id" className="hover:text-[#8BFF00] transition-colors">
+                  Kontak: halo@pedalraya.id
+                </a>
               </li>
-              <li>
-                <button
-                  onClick={() => {
-                    setActiveTab('safety');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  Checklist Pra-Gowes
-                </button>
+              <li className="text-white/50 text-[11px] pt-2">
+                Stack: NestJS + React + PostgreSQL + Prisma
               </li>
             </ul>
           </div>
 
         </div>
 
-        {/* Bottom copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
-          <p>© {currentYear} PedalRaya Indonesia. Platform Komunitas & Lapak Jual Beli Pesepeda.</p>
-          <div className="flex items-center gap-4">
-            <span className="hover:text-white cursor-pointer">Panduan Keselamatan</span>
-            <span>·</span>
-            <span className="hover:text-white cursor-pointer">Etika Bersepeda</span>
-            <span>·</span>
-            <span className="hover:text-white cursor-pointer">Kebijakan Privasi</span>
-          </div>
+        {/* Bottom Copyright */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-white/50">
+          <p>© {currentYear} PedalRaya Indonesia. Hak Cipta Dilindungi.</p>
+          <p className="text-[#8BFF00]">
+            Eksplorasi Alam Indonesia dengan Bersepeda.
+          </p>
         </div>
       </div>
     </footer>

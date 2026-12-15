@@ -49,14 +49,14 @@ export default function MarketplaceList({
     <div className="space-y-8">
       
       {/* Search and Filter Controls */}
-      <div className="bg-white rounded-2xl p-6 border border-[#244B37]/10 shadow-sm space-y-5">
+      <div className="bg-white rounded-none p-6 border border-[#0A0A0A]/10 shadow-sm space-y-5">
         
         {/* Top: Category Tabs */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#244B37]/10">
-          <span className="text-xs font-bold text-[#183426] uppercase tracking-wider">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#0A0A0A]/10">
+          <span className="text-xs font-bold text-[#0A0A0A] uppercase tracking-wider">
             Pilih Kategori Lapak:
           </span>
-          <span className="text-xs text-[#78916A]">
+          <span className="text-xs text-[#525252]">
             Menampilkan {filteredProducts.length} dari total {products.length} produk
           </span>
         </div>
@@ -68,10 +68,10 @@ export default function MarketplaceList({
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`cursor-pointer px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
+                className={`cursor-pointer px-4 py-2 rounded-none text-xs font-bold transition-all whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#244B37] text-white shadow-sm'
-                    : 'border border-[#244B37]/20 bg-white text-[#292D28] hover:border-[#244B37]'
+                    ? 'bg-[#0A0A0A] text-white shadow-sm'
+                    : 'border border-[#0A0A0A]/20 bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
                 }`}
               >
                 {cat.label} ({cat.count})
@@ -88,12 +88,12 @@ export default function MarketplaceList({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari produk, misal: road bike, helm, groupset, jersey..."
-              className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-xs text-[#292D28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-xs text-[#0A0A0A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-2.5 text-xs text-[#292D28]/40 hover:text-[#292D28] cursor-pointer"
+                className="absolute right-3 top-2.5 text-xs text-[#0A0A0A]/40 hover:text-[#0A0A0A] cursor-pointer"
               >
                 ✕
               </button>
@@ -104,7 +104,7 @@ export default function MarketplaceList({
             <select
               value={selectedCondition}
               onChange={(e) => setSelectedCondition(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-xs text-[#292D28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-3 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-xs text-[#0A0A0A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
             >
               <option value="all">Semua Kondisi</option>
               <option value="bekas">Bekas (Second)</option>
@@ -116,7 +116,7 @@ export default function MarketplaceList({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-xs text-[#292D28] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-3 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-xs text-[#0A0A0A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
             >
               <option value="default">Urutan Standar</option>
               <option value="price-asc">Harga: Termurah</option>
@@ -131,41 +131,41 @@ export default function MarketplaceList({
           "c. Tambahkan conditional rendering: tampilkan teks 'Belum ada data [nama entitas Anda]' apabila daftar masih kosong."
       */}
       {products.length === 0 ? (
-        <div className="bg-white rounded-3xl p-10 sm:p-14 text-center border-2 border-dashed border-[#244B37]/20 shadow-sm my-6">
-          <div className="w-16 h-16 rounded-2xl bg-[#78916A]/15 text-[#244B37] flex items-center justify-center mx-auto mb-4 text-sm font-bold">
+        <div className="bg-white rounded-none p-10 sm:p-14 text-center border-2 border-dashed border-[#0A0A0A]/20 shadow-sm my-6">
+          <div className="w-16 h-16 rounded-none bg-[#8BFF00]/25 text-[#0A0A0A] flex items-center justify-center mx-auto mb-4 text-sm font-bold">
             0
           </div>
           {/* Exact required conditional rendering statement */}
-          <h3 className="text-2xl font-extrabold text-[#183426] mb-2">
+          <h3 className="text-2xl font-extrabold text-[#0A0A0A] mb-2">
             Belum ada data produk jual beli
           </h3>
-          <p className="text-sm text-[#292D28]/70 max-w-md mx-auto mb-6 leading-relaxed">
+          <p className="text-sm text-[#525252] max-w-md mx-auto mb-6 leading-relaxed">
             Daftar lapak jual beli saat ini kosong. Anda dapat memasang iklan produk baru atau memuat kembali produk contoh awal.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={onOpenAddModal}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#244B37] hover:bg-[#183426] transition-colors shadow-sm cursor-pointer"
+              className="px-5 py-2.5 rounded-none text-xs font-bold text-white bg-[#0A0A0A] hover:bg-[#0A0A0A] transition-colors shadow-sm cursor-pointer"
             >
               + Pasang Iklan Sekarang
             </button>
             <button
               onClick={onResetData}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold text-[#244B37] bg-[#F6F4ED] hover:bg-[#78916A]/20 transition-colors border border-[#244B37]/20 cursor-pointer"
+              className="px-5 py-2.5 rounded-none text-xs font-bold text-[#0A0A0A] bg-[#F4F4F4] hover:bg-[#8BFF00] transition-colors border border-[#0A0A0A]/20 cursor-pointer"
             >
               Muat Ulang Data Produk
             </button>
           </div>
         </div>
       ) : filteredProducts.length === 0 ? (
-        <div className="bg-white rounded-3xl p-10 text-center border border-[#244B37]/15 shadow-sm my-6">
-          <div className="w-12 h-12 rounded-xl bg-[#F6F4ED] text-[#78916A] flex items-center justify-center mx-auto mb-3 text-xs font-bold">
+        <div className="bg-white rounded-none p-10 text-center border border-[#0A0A0A]/15 shadow-sm my-6">
+          <div className="w-12 h-12 rounded-none bg-[#F4F4F4] text-[#525252] flex items-center justify-center mx-auto mb-3 text-xs font-bold">
             0
           </div>
-          <h3 className="text-xl font-bold text-[#183426] mb-1">
+          <h3 className="text-xl font-bold text-[#0A0A0A] mb-1">
             Belum ada data produk jual beli yang cocok
           </h3>
-          <p className="text-xs text-[#292D28]/70 max-w-sm mx-auto mb-4">
+          <p className="text-xs text-[#525252] max-w-sm mx-auto mb-4">
             Tidak ditemukan barang untuk pencarian "{searchQuery || selectedCategory}". Coba ubah kata kunci atau bersihkan filter.
           </p>
           <button
@@ -174,7 +174,7 @@ export default function MarketplaceList({
               setSelectedCondition('all');
               setSearchQuery('');
             }}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-[#244B37] bg-[#78916A]/15 hover:bg-[#78916A]/25 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-none text-xs font-bold text-[#0A0A0A] bg-[#8BFF00]/25 hover:bg-[#8BFF00] transition-colors cursor-pointer"
           >
             Bersihkan Filter
           </button>

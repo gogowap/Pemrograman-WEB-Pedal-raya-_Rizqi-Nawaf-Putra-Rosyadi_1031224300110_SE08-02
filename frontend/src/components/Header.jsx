@@ -13,12 +13,12 @@ export default function Header({
 
   const navItems = [
     { id: 'beranda', label: 'Beranda' },
-    { id: 'routes', label: 'Eksplorasi Rute' },
-    { id: 'marketplace', label: 'Jual Beli' },
+    { id: 'routes', label: 'Rute' },
+    { id: 'marketplace', label: 'Lapak' },
     { id: 'community', label: 'Komunitas' },
     { id: 'events', label: 'Event' },
-    { id: 'spots', label: 'Titik Pesepeda' },
-    { id: 'safety', label: 'Keselamatan' },
+    { id: 'spots', label: 'Spots' },
+    { id: 'safety', label: 'Safety' },
     { id: 'about', label: 'Tentang' },
   ];
 
@@ -29,66 +29,66 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F6F4ED]/95 backdrop-blur-md border-b border-[#244B37]/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
-        
-        {/* Zone 1: Brand Wordmark */}
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#0A0A0A]/15">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+        {/* Zone 1: Brand Logo */}
         <button
           onClick={() => handleNavClick('beranda')}
-          className="flex items-center gap-2.5 text-[#183426] text-xl font-bold tracking-tight whitespace-nowrap shrink-0 group text-left cursor-pointer"
+          className="flex items-center whitespace-nowrap shrink-0 group text-left cursor-pointer"
+          aria-label="PedalRaya Beranda"
         >
-          <span className="w-10 h-10 rounded-xl bg-[#244B37] text-white flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm">
-            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="18.5" cy="17.5" r="3.5" />
-              <circle cx="5.5" cy="17.5" r="3.5" />
-              <circle cx="15" cy="5" r="1" />
-              <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
-            </svg>
-          </span>
-          <span className="text-xl font-extrabold tracking-tight text-[#183426]">
-            Pedal<span className="text-[#78916A]">Raya</span>
-          </span>
+          <img
+            src="/assets/images/logo-pedalraya.png"
+            alt="PedalRaya - Aplikasi Sepeda"
+            className="h-14 w-auto object-contain transition-transform group-hover:scale-105"
+          />
         </button>
 
         {/* Zone 2: Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-semibold text-[#292D28]/80">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-xs font-mono text-[#525252]">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
                   isActive
-                    ? 'text-[#244B37] border-b-2 border-[#244B37] pb-1 font-bold'
-                    : 'hover:text-[#244B37]'
+                    ? 'text-[#0A0A0A] font-bold'
+                    : 'hover:text-[#0A0A0A]'
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {isActive && (
+                  <span
+                    className="w-2.5 h-2.5 rounded-full border-[2.5px] border-[#8BFF00] inline-block"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}
         </nav>
 
         {/* Zone 3: Auth, Backend Status & Mobile Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
-          {/* Auth Area: tampilkan user login atau tombol Masuk */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          {/* Auth Area */}
           {currentUser ? (
             <div className="flex items-center gap-2">
               <div
-                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#244B37]/10 border border-[#244B37]/20"
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-[#F4F4F4] border border-[#0A0A0A]/20"
                 title={`Login sebagai ${currentUser.email}`}
               >
-                <span className="w-6 h-6 rounded-full bg-[#244B37] text-white flex items-center justify-center text-[11px] font-extrabold">
+                <span className="w-5 h-5 bg-[#8BFF00] text-[#0A0A0A] flex items-center justify-center text-[11px] font-mono font-bold">
                   {currentUser.nama?.charAt(0)?.toUpperCase() || 'U'}
                 </span>
-                <span className="text-xs font-bold text-[#244B37] max-w-[120px] truncate">
+                <span className="text-xs font-mono font-bold text-[#0A0A0A] max-w-[110px] truncate">
                   {currentUser.nama}
                 </span>
               </div>
               <button
                 onClick={onLogout}
-                className="px-3 py-1.5 rounded-xl text-xs font-bold text-[#244B37] bg-white border border-[#244B37]/20 hover:bg-[#78916A]/10 transition-all cursor-pointer whitespace-nowrap"
+                className="px-3 py-1.5 text-xs font-mono font-bold text-[#0A0A0A] bg-white border border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
               >
                 Keluar
               </button>
@@ -96,7 +96,7 @@ export default function Header({
           ) : (
             <button
               onClick={onOpenAuth}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#244B37] hover:bg-[#183426] transition-all shadow-sm cursor-pointer whitespace-nowrap"
+              className="px-4 py-2 text-xs font-mono font-bold text-white bg-[#0A0A0A] hover:bg-[#8BFF00] hover:text-[#0A0A0A] transition-colors cursor-pointer whitespace-nowrap"
             >
               Masuk / Daftar
             </button>
@@ -105,45 +105,45 @@ export default function Header({
           {/* Backend Status Pill */}
           <div
             onClick={onRefreshBackend}
-            className={`cursor-pointer px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 border transition-all ${
+            className={`cursor-pointer px-2.5 py-1.5 text-[11px] font-mono font-semibold flex items-center gap-2 border transition-colors ${
               backendStatus === 'connected'
-                ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
+                ? 'bg-[#F4F4F4] text-[#0A0A0A] border-[#0A0A0A]/20 hover:border-[#0A0A0A]'
                 : backendStatus === 'checking'
-                ? 'bg-amber-50 text-amber-800 border-amber-300'
-                : 'bg-rose-50 text-rose-800 border-rose-300 hover:bg-rose-100'
+                ? 'bg-amber-50 text-amber-900 border-amber-400'
+                : 'bg-rose-50 text-rose-900 border-rose-400 hover:bg-rose-100'
             }`}
             title="Status koneksi NestJS Backend (Klik untuk re-sync)"
           >
             <span
               className={`w-2 h-2 rounded-full ${
                 backendStatus === 'connected'
-                  ? 'bg-emerald-500 animate-pulse'
+                  ? 'bg-[#8BFF00] ring-1 ring-[#0A0A0A]/40'
                   : backendStatus === 'checking'
                   ? 'bg-amber-500 animate-ping'
                   : 'bg-rose-500'
               }`}
             />
-            <span className="hidden sm:inline">
+            <span className="hidden xl:inline">
               {backendStatus === 'connected'
-                ? 'NestJS API Terhubung'
+                ? 'API ON'
                 : backendStatus === 'checking'
-                ? 'Menghubungkan...'
-                : 'Mode Offline (Klik Re-sync)'}
+                ? 'SYNC...'
+                : 'OFFLINE'}
             </span>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-[#292D28] hover:bg-[#244B37]/5 cursor-pointer focus:outline-none"
+            className="lg:hidden p-2 text-[#0A0A0A] hover:bg-[#F4F4F4] border border-[#0A0A0A]/15 cursor-pointer focus:outline-none"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? (
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
             ) : (
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
@@ -153,28 +153,31 @@ export default function Header({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="mobile-nav-menu bg-[#F6F4ED] border-b border-[#244B37]/15 p-6 shadow-xl flex flex-col gap-3 lg:hidden">
+        <div className="mobile-nav-menu bg-white border-b border-[#0A0A0A]/20 p-6 shadow-xl flex flex-col gap-2 lg:hidden">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => handleNavClick(item.id)}
-              className={`text-left text-base py-2.5 border-b border-[#244B37]/10 transition-colors ${
-                activeTab === item.id ? 'font-bold text-[#244B37]' : 'font-medium text-[#292D28]'
+              className={`text-left font-mono text-sm py-2.5 border-b border-[#0A0A0A]/10 flex items-center justify-between transition-colors ${
+                activeTab === item.id ? 'font-bold text-[#0A0A0A]' : 'text-[#525252]'
               }`}
             >
-              {item.label}
+              <span>{item.label}</span>
+              {activeTab === item.id && (
+                <span className="w-2.5 h-2.5 rounded-full border-2 border-[#8BFF00]" />
+              )}
             </button>
           ))}
 
           {/* Auth di drawer mobile */}
-          <div className="pt-3 mt-1 border-t border-[#244B37]/15">
+          <div className="pt-3 mt-1">
             {currentUser ? (
               <button
                 onClick={() => {
                   onLogout();
                   setMobileMenuOpen(false);
                 }}
-                className="w-full text-left py-2.5 text-sm font-bold text-rose-700"
+                className="w-full text-left py-2.5 font-mono text-xs font-bold text-rose-700"
               >
                 Keluar ({currentUser.nama})
               </button>
@@ -184,7 +187,7 @@ export default function Header({
                   onOpenAuth();
                   setMobileMenuOpen(false);
                 }}
-                className="w-full text-center py-2.5 rounded-xl text-sm font-bold text-white bg-[#244B37] hover:bg-[#183426] transition-all"
+                className="w-full text-center py-2.5 font-mono text-xs font-bold text-white bg-[#0A0A0A] hover:bg-[#8BFF00] hover:text-[#0A0A0A] transition-colors"
               >
                 Masuk / Daftar
               </button>

@@ -90,23 +90,23 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#183426]/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-2xl w-full border border-[#244B37]/15 shadow-2xl relative my-8">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#0A0A0A]/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white rounded-none p-6 sm:p-8 max-w-2xl w-full border border-[#0A0A0A]/15 shadow-2xl relative my-8">
         
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#244B37]/10 mb-6">
+        <div className="flex items-center justify-between pb-4 border-b border-[#0A0A0A]/10 mb-6">
           <div>
-            <span className="text-xs font-bold text-[#78916A] uppercase tracking-wider block mb-1">
+            <span className="text-xs font-bold text-[#525252] uppercase tracking-wider block mb-1">
               Controlled Component Form Produk
             </span>
-            <h2 className="text-2xl font-extrabold text-[#183426]">
+            <h2 className="text-2xl font-extrabold text-[#0A0A0A]">
               Pasang Iklan Barang Jual Beli
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-[#F6F4ED] hover:bg-[#244B37]/10 text-[#292D28] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full bg-[#F4F4F4] hover:bg-[#0A0A0A]/10 text-[#0A0A0A] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Tutup modal"
           >
             ✕
@@ -114,7 +114,7 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
         </div>
 
         {errorMsg && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-center justify-between">
+          <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-none flex items-center justify-between">
             <span>{errorMsg}</span>
             <button onClick={() => setErrorMsg('')} className="font-bold ml-2">✕</button>
           </div>
@@ -122,7 +122,7 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
               Judul Barang / Produk *
             </label>
             <input
@@ -132,20 +132,20 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
               onChange={handleChange}
               placeholder="Contoh: Road Bike Polygon Strattos S5 Disc (Size 50)"
               required
-              className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Kategori Produk *
               </label>
               <select
                 name="kategori"
                 value={formData.kategori}
                 onChange={handleChange}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               >
                 <option value="sepeda">Sepeda Utuh</option>
                 <option value="komponen">Komponen & Sparepart</option>
@@ -155,7 +155,7 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Kondisi Barang *
               </label>
               <div className="flex gap-4 pt-2">
@@ -166,7 +166,7 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
                     value="bekas"
                     checked={formData.kondisi === 'bekas'}
                     onChange={handleChange}
-                    className="accent-[#244B37]"
+                    className="accent-[#0A0A0A]"
                   />
                   <span>Bekas (Second)</span>
                 </label>
@@ -177,7 +177,7 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
                     value="baru"
                     checked={formData.kondisi === 'baru'}
                     onChange={handleChange}
-                    className="accent-[#244B37]"
+                    className="accent-[#0A0A0A]"
                   />
                   <span>Baru (New Gress)</span>
                 </label>
@@ -187,7 +187,7 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Harga Jual (Rp) *
               </label>
               <input
@@ -198,12 +198,12 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
                 placeholder="Misal: 7500000"
                 min="1000"
                 required
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Lokasi / Kota Penjual *
               </label>
               <input
@@ -213,14 +213,14 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
                 onChange={handleChange}
                 placeholder="Misal: Sleman, DI Yogyakarta"
                 required
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Nama Penjual
               </label>
               <input
@@ -229,12 +229,12 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
                 value={formData.penjual}
                 onChange={handleChange}
                 placeholder="Nama Anda / Toko Anda"
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
                 Nomor WhatsApp Penjual *
               </label>
               <input
@@ -243,14 +243,14 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
                 value={formData.telepon}
                 onChange={handleChange}
                 placeholder="Contoh: 081234567890"
-                className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+                className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               />
             </div>
           </div>
 
           {/* Photo Selector */}
           <div>
-            <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1.5">
               Pilih atau Unggah Foto Sampul Produk
             </label>
             <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
@@ -269,9 +269,9 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
                   key={idx}
                   type="button"
                   onClick={() => setFormData({ ...formData, foto: p.url })}
-                  className={`relative rounded-xl overflow-hidden aspect-[4/3] border-2 transition-all cursor-pointer ${
+                  className={`relative rounded-none overflow-hidden aspect-[4/3] border-2 transition-all cursor-pointer ${
                     formData.foto === p.url
-                      ? 'border-[#244B37] ring-2 ring-[#244B37]/40 scale-105'
+                      ? 'border-[#0A0A0A] ring-2 ring-[#8BFF00] scale-105'
                       : 'border-transparent opacity-70 hover:opacity-100'
                   }`}
                   title={p.label}
@@ -284,7 +284,7 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#292D28] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-[#0A0A0A] uppercase tracking-wider mb-1">
               Deskripsi Barang & Kelengkapan
             </label>
             <textarea
@@ -293,21 +293,21 @@ export default function MarketplaceForm({ onAddProduct, onClose }) {
               onChange={handleChange}
               rows="3"
               placeholder="Ceritakan riwayat pemakaian, kelengkapan nota/dus, minus (jika ada), dan kesediaan COD..."
-              className="w-full px-4 py-2.5 rounded-xl border border-[#244B37]/20 bg-[#F6F4ED]/50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#244B37]"
+              className="w-full px-4 py-2.5 rounded-none border border-[#0A0A0A]/20 bg-[#F4F4F4] text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
             ></textarea>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#244B37]/10">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#0A0A0A]/10">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold text-[#292D28] bg-[#F6F4ED] hover:bg-[#244B37]/10 transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-none text-xs font-bold text-[#0A0A0A] bg-[#F4F4F4] hover:bg-[#0A0A0A]/10 transition-colors cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-[#244B37] hover:bg-[#183426] transition-colors shadow-sm cursor-pointer"
+              className="px-6 py-2.5 rounded-none text-xs font-bold text-white bg-[#0A0A0A] hover:bg-[#0A0A0A] transition-colors shadow-sm cursor-pointer"
             >
               + Pasang Iklan Sekarang
             </button>
