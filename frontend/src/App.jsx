@@ -16,8 +16,10 @@ import SpotsSection from './components/SpotsSection';
 import SafetySection from './components/SafetySection';
 import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
+import AuthModal from './components/AuthModal';
 import { INITIAL_ROUTES, INITIAL_PRODUCTS } from './data/mockData';
 import { routeApi } from './services/api';
+import { authApi, tokenStorage } from './services/authApi';
 
 export default function App() {
   // ==========================================
@@ -68,6 +70,28 @@ export default function App() {
 
   // Global toast
   const [toastMessage, setToastMessage] = useState('');
+
+  // ==========================================
+  // AUTH STATE (JWT Auth)
+  // ==========================================
+  const [currentUser, setCurrentUser] = useState(() => tokenStorage.getUser());
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+
+  // Dipanggil setelah login berhasil (token sudah tersimpan di localStorage)
+  const handleAuthSuccess = (user) => {
+    setCurrentUser(user);
+    setIsAuthModalOpen(false);
+    setToastMessage(`Selamat datang, ${user.nama}! JWT tersimpan di browser.`);
+    setTimeout(() => setToastMessage(''), 5000);
+  };
+
+  // Logout: hapus token JWT dari localStorage
+  const handleLogout = () => {
+    authApi.logout();
+    setCurrentUser(null);
+    setToastMessage('Berhasil keluar. Token JWT dihapus dari browser.');
+    setTimeout(() => setToastMessage(''), 5000);
+  };
 
   // Home Quick search state
   const [homeSearch, setHomeSearch] = useState({
@@ -210,6 +234,9 @@ export default function App() {
         setActiveTab={setActiveTab}
         backendStatus={backendStatus}
         onRefreshBackend={loadRoutesFromBackend}
+        currentUser={currentUser}
+        onOpenAuth={() => setIsAuthModalOpen(true)}
+        onLogout={handleLogout}
       />
 
       {/* Global Toast */}
@@ -731,6 +758,14 @@ export default function App() {
         <MarketplaceForm
           onAddProduct={handleAddProduct}
           onClose={() => setIsAddProductOpen(false)}
+        />
+      )}
+
+      {/* Modal Login / Registrasi (JWT Auth) */}
+      {isAuthModalOpen && (
+        <AuthModal
+          onClose={() => setIsAuthModalOpen(false)}
+          onAuthSuccess={handleAuthSuccess}
         />
       )}
 

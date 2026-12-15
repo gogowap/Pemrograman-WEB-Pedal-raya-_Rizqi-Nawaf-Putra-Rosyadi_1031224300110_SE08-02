@@ -2,6 +2,17 @@
 // PEDALRAYA API CLIENT SERVICE (NestJS Backend Integration)
 // ========================================================
 const API_BASE_URL = 'http://localhost:3000/routes';
+const TOKEN_KEY = 'pedalraya_access_token';
+
+/**
+ * Mengambil token JWT dari localStorage.
+ * Token dipasang pada header "Authorization: Bearer <token>"
+ * untuk mengakses endpoint privat (POST/PATCH/DELETE /routes).
+ */
+function authHeader() {
+  const token = localStorage.getItem(TOKEN_KEY);
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
 
 export const routeApi = {
   /**
@@ -20,7 +31,7 @@ export const routeApi = {
   },
 
   /**
-   * GET /routes - Mengambil seluruh data rute dari backend
+   * GET /routes - Mengambil seluruh data rute dari backend (PUBLIK)
    */
   async getRoutes(params = {}) {
     const query = new URLSearchParams();
@@ -43,7 +54,7 @@ export const routeApi = {
   },
 
   /**
-   * GET /routes/stats - Mengambil statistik rute dari PostgreSQL via Prisma
+   * GET /routes/stats - Mengambil statistik rute dari PostgreSQL via Prisma (PUBLIK)
    */
   async getStats() {
     const res = await fetch(`${API_BASE_URL}/stats`, {
@@ -60,7 +71,7 @@ export const routeApi = {
   },
 
   /**
-   * GET /routes/:id - Mengambil satu rute berdasarkan ID
+   * GET /routes/:id - Mengambil satu rute berdasarkan ID (PUBLIK)
    */
   async getRouteById(id) {
     const res = await fetch(`${API_BASE_URL}/${id}`, {
@@ -77,7 +88,8 @@ export const routeApi = {
   },
 
   /**
-   * POST /routes - Menambahkan rute baru ke backend
+   * POST /routes - Menambahkan rute baru ke backend (PRIVAT)
+   * Header: Authorization: Bearer <token>
    */
   async createRoute(routeData) {
     const res = await fetch(API_BASE_URL, {
@@ -85,11 +97,16 @@ export const routeApi = {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        ...authHeader(),
       },
       body: JSON.stringify(routeData),
     });
 
     const data = await res.json().catch(() => ({}));
+
+    if (res.status === 401) {
+      throw new Error('Sesi login berakhir / token tidak valid. Silakan login ulang.');
+    }
 
     if (!res.ok) {
       // Jika pesan error array (dari ValidationPipe) gabungkan jadi satu kalimat
@@ -103,7 +120,8 @@ export const routeApi = {
   },
 
   /**
-   * PATCH /routes/:id - Memperbarui sebagian data rute di backend
+   * PATCH /routes/:id - Memperbarui sebagian data rute di backend (PRIVAT)
+   * Header: Authorization: Bearer <token>
    */
   async updateRoute(id, updateData) {
     const res = await fetch(`${API_BASE_URL}/${id}`, {
@@ -111,11 +129,16 @@ export const routeApi = {
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        ...authHeader(),
       },
       body: JSON.stringify(updateData),
     });
 
     const data = await res.json().catch(() => ({}));
+
+    if (res.status === 401) {
+      throw new Error('Sesi login berakhir / token tidak valid. Silakan login ulang.');
+    }
 
     if (!res.ok) {
       const message = Array.isArray(data.message)
@@ -128,15 +151,20 @@ export const routeApi = {
   },
 
   /**
-   * DELETE /routes/:id - Menghapus rute dari backend
+   * DELETE /routes/:id - Menghapus rute dari backend (PRIVAT)
+   * Header: Authorization: Bearer <token>
    */
   async deleteRoute(id) {
     const res = await fetch(`${API_BASE_URL}/${id}`, {
       method: 'DELETE',
-      headers: { Accept: 'application/json' },
+      headers: { Accept: 'application/json', ...authHeader() },
     });
 
     const data = await res.json().catch(() => ({}));
+
+    if (res.status === 401) {
+      throw new Error('Sesi login berakhir / token tidak valid. Silakan login ulang.');
+    }
 
     if (!res.ok) {
       throw new Error(data.message || `Gagal menghapus rute (HTTP ${res.status})`);

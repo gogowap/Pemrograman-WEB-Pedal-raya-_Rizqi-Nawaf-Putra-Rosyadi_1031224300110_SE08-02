@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 
-export default function Header({ activeTab, setActiveTab, backendStatus, onRefreshBackend }) {
+export default function Header({
+  activeTab,
+  setActiveTab,
+  backendStatus,
+  onRefreshBackend,
+  currentUser,
+  onOpenAuth,
+  onLogout,
+}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
@@ -62,8 +70,38 @@ export default function Header({ activeTab, setActiveTab, backendStatus, onRefre
           })}
         </nav>
 
-        {/* Zone 3: Backend Status & Mobile Trigger */}
+        {/* Zone 3: Auth, Backend Status & Mobile Trigger */}
         <div className="flex items-center gap-3 shrink-0">
+          {/* Auth Area: tampilkan user login atau tombol Masuk */}
+          {currentUser ? (
+            <div className="flex items-center gap-2">
+              <div
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#244B37]/10 border border-[#244B37]/20"
+                title={`Login sebagai ${currentUser.email}`}
+              >
+                <span className="w-6 h-6 rounded-full bg-[#244B37] text-white flex items-center justify-center text-[11px] font-extrabold">
+                  {currentUser.nama?.charAt(0)?.toUpperCase() || 'U'}
+                </span>
+                <span className="text-xs font-bold text-[#244B37] max-w-[120px] truncate">
+                  {currentUser.nama}
+                </span>
+              </div>
+              <button
+                onClick={onLogout}
+                className="px-3 py-1.5 rounded-xl text-xs font-bold text-[#244B37] bg-white border border-[#244B37]/20 hover:bg-[#78916A]/10 transition-all cursor-pointer whitespace-nowrap"
+              >
+                Keluar
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={onOpenAuth}
+              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#244B37] hover:bg-[#183426] transition-all shadow-sm cursor-pointer whitespace-nowrap"
+            >
+              Masuk / Daftar
+            </button>
+          )}
+
           {/* Backend Status Pill */}
           <div
             onClick={onRefreshBackend}
@@ -127,6 +165,31 @@ export default function Header({ activeTab, setActiveTab, backendStatus, onRefre
               {item.label}
             </button>
           ))}
+
+          {/* Auth di drawer mobile */}
+          <div className="pt-3 mt-1 border-t border-[#244B37]/15">
+            {currentUser ? (
+              <button
+                onClick={() => {
+                  onLogout();
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full text-left py-2.5 text-sm font-bold text-rose-700"
+              >
+                Keluar ({currentUser.nama})
+              </button>
+            ) : (
+              <button
+                onClick={() => {
+                  onOpenAuth();
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full text-center py-2.5 rounded-xl text-sm font-bold text-white bg-[#244B37] hover:bg-[#183426] transition-all"
+              >
+                Masuk / Daftar
+              </button>
+            )}
+          </div>
         </div>
       )}
     </header>

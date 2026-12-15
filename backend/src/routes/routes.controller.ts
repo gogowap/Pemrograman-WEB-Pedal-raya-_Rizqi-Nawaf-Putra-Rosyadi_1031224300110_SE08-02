@@ -9,10 +9,12 @@ import {
   Query,
   HttpCode,
   HttpStatus,
+  UseGuards,
 } from '@nestjs/common';
 import { RoutesService } from './routes.service.js';
 import { CreateRouteDto } from './dto/create-route.dto.js';
 import { UpdateRouteDto } from './dto/update-route.dto.js';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 
 @Controller('routes')
 export class RoutesController {
@@ -22,7 +24,11 @@ export class RoutesController {
   /**
    * HTTP POST /routes
    * Menambahkan rute baru ke koleksi
+   *
+   * ENDPOINT PRIVAT: wajib header "Authorization: Bearer <token>".
+   * Tanpa token / token tidak valid -> 401 Unauthorized (JwtAuthGuard).
    */
+  @UseGuards(JwtAuthGuard)
   @Post()
   @HttpCode(HttpStatus.CREATED)
   create(@Body() createRouteDto: CreateRouteDto) {
@@ -63,7 +69,10 @@ export class RoutesController {
   /**
    * HTTP PATCH /routes/:id
    * Memperbarui rute tertentu berdasarkan ID
+   *
+   * ENDPOINT PRIVAT: wajib header "Authorization: Bearer <token>".
    */
+  @UseGuards(JwtAuthGuard)
   @Patch(':id')
   update(
     @Param('id') id: string,
@@ -75,7 +84,10 @@ export class RoutesController {
   /**
    * HTTP DELETE /routes/:id
    * Menghapus rute berdasarkan ID
+   *
+   * ENDPOINT PRIVAT: wajib header "Authorization: Bearer <token>".
    */
+  @UseGuards(JwtAuthGuard)
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.routesService.remove(id);

@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import helmet from 'helmet';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule, ObserveInstrument } from './app.module.js';
@@ -7,6 +8,18 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
+
+  // ============================================================
+  // KEAMANAN DASAR: HELMET (Security Headers)
+  // ============================================================
+  // Helmet memasang HTTP security header secara otomatis, antara lain:
+  //   X-Content-Type-Options: nosniff
+  //   X-Frame-Options: SAMEORIGIN
+  //   Strict-Transport-Security
+  //   Content-Security-Policy
+  //   X-DNS-Prefetch-Control: off
+  // Header ini memitigasi serangan XSS, clickjacking, dan MIME-sniffing.
+  app.use(helmet());
 
   // Aktifkan CORS agar frontend Vite React (localhost:5173) bisa mengakses backend
   app.enableCors({
