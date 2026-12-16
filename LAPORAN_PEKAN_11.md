@@ -113,7 +113,7 @@ Jika user mencoba login lebih dari 5 kali dalam 60 detik, server langsung menola
 
 ---
 
-## Bagian 2: Cara-Cara Menguji & Mengambil Screenshot Bukti
+## Bagian 2: Cara-Cara Menguji
 
 ### Langkah 0: Jalankan Backend & Frontend
 - **Terminal 1 (Backend):**
@@ -128,19 +128,19 @@ Jika user mencoba login lebih dari 5 kali dalam 60 detik, server langsung menola
   ```
 - Buka `http://localhost:5173` di browser dan tekan `F12` -> buka tab **Network** (centang *Preserve log* / filter *Fetch/XHR*).
 
-### Screenshot 1: Response Login Berisi `accessToken`
+### 1: Response Login Berisi `accessToken`
 1. Di halaman web (`http://localhost:5173`), klik tombol **Masuk / Daftar** -> tab **Daftar** -> buat akun (misal nama, email, password min. 6 karakter).
 2. Setelah registrasi berhasil, pindah ke tab **Masuk**, masukkan email & password, lalu klik **Masuk & Terima JWT**.
 3. Di DevTools tab **Network**, klik request `login` -> buka tab **Response**.
 4. **Screenshot** bagian JSON response yang menampilkan `"accessToken": "eyJ..."`.
 
-### Screenshot 2: Header `Authorization: Bearer ...` pada Endpoint Privat
+### 2: Header `Authorization: Bearer ...` pada Endpoint Privat
 1. Dalam keadaan sudah login, buka tab **Eksplorasi Rute**, lalu klik **+ Tambah Rute ke Koleksi** (atau **Edit** / **Hapus** rute).
 2. Isi form dan submit.
 3. Di DevTools tab **Network**, klik request `routes` (method `POST` / `PATCH` / `DELETE`) -> buka tab **Headers** -> bagian **Request Headers**.
 4. **Screenshot** baris `Authorization: Bearer eyJ...`.
 
-### Screenshot 3: Response `401 Unauthorized` Tanpa Token
+### 3: Response `401 Unauthorized` Tanpa Token
 1. Buka terminal atau REST Client (`backend/routes.http` / Postman / curl), lalu kirim request ke endpoint privat **tanpa** header `Authorization`:
    ```powershell
    curl.exe -i http://localhost:3000/auth/profile
@@ -151,7 +151,7 @@ Jika user mencoba login lebih dari 5 kali dalam 60 detik, server langsung menola
    ```
 2. **Screenshot** output yang menunjukkan `HTTP/1.1 401 Unauthorized` dan pesan `"Token tidak ditemukan. Sertakan header: Authorization: Bearer <token>"`.
 
-### Screenshot 4: Tabel `users` dengan Password Ter-hash `bcrypt`
+### 4: Tabel `users` dengan Password Ter-hash `bcrypt`
 1. Jalankan Prisma Studio di terminal baru:
    ```bash
    cd backend
@@ -160,6 +160,6 @@ Jika user mencoba login lebih dari 5 kali dalam 60 detik, server langsung menola
 2. Buka link yang muncul (`http://localhost:5555`), pilih model **User**.
 3. **Screenshot** baris user yang menampilkan kolom `password` diawali `$2b$10$...` (bukan plaintext).
 
-### Screenshot 5: Bukti Keamanan Dasar (`Helmet` & `Rate Limiting 429`)
+### 5: Bukti Keamanan Dasar (`Helmet` & `Rate Limiting 429`)
 - **Cara A (Security Headers `helmet`):** Di DevTools browser tab **Network**, klik request mana saja ke `localhost:3000` -> buka **Response Headers**. **Screenshot** header `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, dan `Content-Security-Policy`.
 - **Cara B (Rate Limiting `429`):** Pada modal **Masuk**, klik **Masuk & Terima JWT** dengan password salah sebanyak **6 kali berturut-turut** dalam waktu kurang dari 1 menit. Pada percobaan ke-6 akan muncul error `ThrottlerException: Too Many Requests` (status `429` di tab Network). **Screenshot** status `429 Too Many Requests` tersebut.
