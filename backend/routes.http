@@ -2,6 +2,7 @@
 ### PEDALRAYA API - TESTING DENGAN REST CLIENT (VS CODE)
 ### ========================================================
 @baseUrl = http://localhost:3000
+@token = paste_access_token_hasil_login_di_sini
 
 ### 1. GET ALL ROUTES - Mengambil seluruh data rute
 GET {{baseUrl}}/routes
@@ -21,6 +22,38 @@ Accept: application/json
 ### 2. GET SINGLE ROUTE - Mengambil rute berdasarkan ID (Sukses)
 GET {{baseUrl}}/routes/route-1
 Accept: application/json
+
+### --------------------------------------------------------
+### AI. POST /ai/route-draft - Membuat draf rute (PRIVAT, perlu JWT)
+### Hasil hanya draf, tidak tersimpan sebelum POST /routes dikonfirmasi pengguna.
+POST {{baseUrl}}/ai/route-draft
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "prompt": "Rute gravel 40 km di sekitar Bantul, melewati hutan pinus dengan tanjakan sedang"
+}
+
+### --------------------------------------------------------
+### AI. Uji validasi input - prompt kurang dari 10 karakter (400)
+POST {{baseUrl}}/ai/route-draft
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "prompt": "gowes"
+}
+
+### --------------------------------------------------------
+### AI Chat. POST /ai/chat - Asisten umum (PRIVAT, perlu JWT)
+POST {{baseUrl}}/ai/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "question": "Apa bedanya sepeda gravel dan road bike?",
+  "history": []
+}
 
 ### --------------------------------------------------------
 ### 3. POST CREATE ROUTE - Menambahkan rute baru (Sukses 201)

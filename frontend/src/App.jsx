@@ -17,6 +17,7 @@ import SafetySection from './components/SafetySection';
 import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
 import AuthModal from './components/AuthModal';
+import AiChatWidget from './components/AiChatWidget';
 import { INITIAL_ROUTES, INITIAL_PRODUCTS } from './data/mockData';
 import { routeApi } from './services/api';
 import { authApi, tokenStorage } from './services/authApi';
@@ -91,6 +92,15 @@ export default function App() {
     setCurrentUser(null);
     setToastMessage('Berhasil keluar. Token JWT dihapus dari browser.');
     setTimeout(() => setToastMessage(''), 5000);
+  };
+
+  const handleOpenAddRoute = () => {
+    if (!currentUser) {
+      setToastMessage('Login terlebih dahulu untuk membuat draf dan menambahkan rute.');
+      setIsAuthModalOpen(true);
+      return;
+    }
+    setIsAddRouteOpen(true);
   };
 
   // Home Quick search state
@@ -710,7 +720,7 @@ export default function App() {
               {/* RouteStats component */}
               <RouteStats
                 routes={routes}
-                onOpenAddModal={() => setIsAddRouteOpen(true)}
+                onOpenAddModal={handleOpenAddRoute}
                 onResetData={handleResetRoutes}
               />
 
@@ -720,7 +730,7 @@ export default function App() {
                 onSelectRoute={setSelectedRoute}
                 onEditRoute={(route) => setIsEditingRoute(route)}
                 onDeleteRoute={handleDeleteRoute}
-                onOpenAddModal={() => setIsAddRouteOpen(true)}
+                onOpenAddModal={handleOpenAddRoute}
                 onResetData={handleResetRoutes}
                 favorites={favoriteRoutes}
                 onToggleFavorite={handleToggleFavoriteRoute}
@@ -835,6 +845,12 @@ export default function App() {
           onAuthSuccess={handleAuthSuccess}
         />
       )}
+
+      <AiChatWidget
+        key={currentUser?.id ?? 'signed-out'}
+        currentUser={currentUser}
+        onOpenAuth={() => setIsAuthModalOpen(true)}
+      />
 
       {/* Footer */}
       <Footer setActiveTab={setActiveTab} />

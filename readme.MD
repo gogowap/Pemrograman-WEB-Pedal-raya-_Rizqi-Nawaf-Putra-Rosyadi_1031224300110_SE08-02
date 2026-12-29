@@ -40,6 +40,7 @@ Pedalraya/
 │   │   ├── prisma/
 │   │   │   ├── prisma.module.ts          # Global PrismaModule
 │   │   │   └── prisma.service.ts         # PrismaService provider ($connect/$disconnect)
+│   │   ├── ai/                             # Chat umum + draf rute Gemini (JWT + validasi output)
 │   │   ├── routes/
 │   │   │   ├── dto/
 │   │   │   │   ├── create-route.dto.ts   # DTO Validasi POST (class-validator)
@@ -51,7 +52,7 @@ Pedalraya/
 │   │   │   └── routes.module.ts          # Module Konfigurasi Routes
 │   │   ├── app.module.ts
 │   │   └── main.ts                       # Entrypoint: Global ValidationPipe & CORS
-│   ├── .env.example                      # Contoh variabel environment DATABASE_URL
+│   ├── .env.example                      # Contoh variabel environment & GEMINI_API_KEY
 │   ├── routes.http                       # File Uji Coba REST Client (VS Code)
 │   ├── test-api.js                       # Skrip Otomasi Pengujian Seluruh Endpoint
 │   └── package.json
@@ -109,6 +110,7 @@ npm install
 
 # 3. Salin .env.example menjadi .env lalu sesuaikan DATABASE_URL PostgreSQL Anda
 cp .env.example .env
+# Isi GEMINI_API_KEY di backend/.env (jangan pernah masukkan ke frontend atau Git)
 
 # 4. Jalankan migrasi Prisma & isi data awal (seed)
 npx prisma migrate dev --name init
@@ -121,6 +123,14 @@ npm run start:dev
 Server backend NestJS akan aktif di:
 - **Base URL:** `http://localhost:3000`
 - **Routes API:** `http://localhost:3000/routes`
+- **AI route draft:** `POST http://localhost:3000/ai/route-draft` (JWT wajib)
+- **AI chat:** `POST http://localhost:3000/ai/chat` (JWT wajib)
+
+Konfigurasi `GEMINI_API_KEY` diambil backend dari file `backend/.env`. Dapatkan
+API key Gemini dari Google AI Studio, dan jangan bagikan atau commit file `.env`. Fitur
+chat menerima pertanyaan umum; fitur draf hanya mengisi form dan pengguna tetap
+harus memeriksa serta menyimpan rute secara manual. Laporan, diagram, dan panduan uji Tugas Pekan 13 ada di
+[`docs/LAPORAN_PEKAN_13.md`](docs/LAPORAN_PEKAN_13.md).
 
 ---
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import LocalPhotoTiles from './LocalPhotoTiles';
+import { routeDraftApi } from '../services/aiApi';
 
 const SAMPLE_PHOTOS = [
   { label: 'Hutan Pinus Mangunan', url: '/assets/images/Jalur Kabut Pinus Mangunan.webp' },
@@ -49,6 +50,10 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
   const [errorMsg, setErrorMsg] = useState('');
   const [uploadedPhoto, setUploadedPhoto] = useState('');
   const [photoError, setPhotoError] = useState('');
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [aiError, setAiError] = useState('');
+  const [aiNotice, setAiNotice] = useState('');
+  const [isGeneratingDraft, setIsGeneratingDraft] = useState(false);
 
   // Controlled component input change handler
   const handleChange = (e) => {
@@ -57,6 +62,30 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
       ...prev,
       [name]: value,
     }));
+  };
+
+  const handleGenerateDraft = async () => {
+    setAiError('');
+    setAiNotice('');
+    setIsGeneratingDraft(true);
+
+    try {
+      const result = await routeDraftApi.generate(aiPrompt);
+      setFormData((current) => ({
+        ...current,
+        ...result.draft,
+        jarak: String(result.draft.jarak),
+        elevasi: String(result.draft.elevasi),
+      }));
+      setAiNotice(
+        result.warning ||
+          'Draf AI sudah masuk ke formulir. Tinjau dan edit sebelum menekan tombol simpan.',
+      );
+    } catch (error) {
+      setAiError(error.message);
+    } finally {
+      setIsGeneratingDraft(false);
+    }
   };
 
   const handleSubmit = (e) => {
@@ -145,8 +174,9 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#0A0A0A]/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-none p-6 sm:p-8 max-w-2xl w-full border border-[#0A0A0A]/15 shadow-2xl relative my-8">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#0A0A0A]/75 p-4 backdrop-blur-sm">
+      <div className="flex min-h-full justify-center">
+        <div className="my-auto w-full max-w-2xl border border-[#0A0A0A]/15 bg-white p-6 shadow-2xl sm:p-8">
         
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-[#0A0A0A]/10 mb-6">
@@ -173,6 +203,47 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
             <span>{errorMsg}</span>
             <button onClick={() => setErrorMsg('')} className="font-bold ml-2">✕</button>
           </div>
+        )}
+
+        {!isEditMode && (
+          <section className="mb-6 space-y-3 border border-[#0A0A0A]/15 bg-[#F4F4F4] p-4">
+            <div>
+              <h3 className="text-sm font-extrabold text-[#0A0A0A]">
+                Bantu isi draf dengan AI
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#525252]">
+                Tulis gambaran rute. AI hanya mengisi formulir; rute tidak
+                disimpan sampai Anda menekan tombol simpan.
+              </p>
+            </div>
+            <textarea
+              value={aiPrompt}
+              onChange={(event) => setAiPrompt(event.target.value)}
+              rows="2"
+              maxLength="1000"
+              placeholder="Contoh: Rute gravel 40 km di sekitar Bantul, melewati hutan pinus dan tanjakan sedang..."
+              className="w-full border border-[#0A0A0A]/20 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+              aria-label="Deskripsi rute untuk AI"
+            />
+            {aiError && (
+              <p role="alert" className="text-xs font-semibold text-red-700">
+                Gagal membuat draf: {aiError}
+              </p>
+            )}
+            {aiNotice && (
+              <p role="status" className="text-xs font-semibold text-[#365900]">
+                {aiNotice}
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={handleGenerateDraft}
+              disabled={isGeneratingDraft || aiPrompt.trim().length < 10}
+              className="bg-[#8BFF00] px-4 py-2 text-xs font-bold text-[#0A0A0A] transition-colors hover:bg-[#78dc00] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isGeneratingDraft ? 'Menyusun draf...' : '✦ Buat draf rute'}
+            </button>
+          </section>
         )}
 
         {/* Controlled Form */}
@@ -372,6 +443,7 @@ export default function RouteForm({ onAddRoute, onUpdateRoute, initialData, onCl
             </button>
           </div>
         </form>
+        </div>
       </div>
     </div>
   );
