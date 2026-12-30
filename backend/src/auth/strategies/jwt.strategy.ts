@@ -23,12 +23,17 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     private readonly prisma: PrismaService,
     configService: ConfigService,
   ) {
+    const secret = configService.get<string>('JWT_SECRET');
+    if (!secret && process.env.NODE_ENV === 'production') {
+      throw new Error(
+        'JWT_SECRET wajib dikonfigurasi pada environment variable production.',
+      );
+    }
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
       secretOrKey:
-        configService.get<string>('JWT_SECRET') ??
-        'fallback-dev-secret-jangan-dipakai-di-production',
+        secret ?? 'fallback-dev-secret-jangan-dipakai-di-production',
     });
   }
 

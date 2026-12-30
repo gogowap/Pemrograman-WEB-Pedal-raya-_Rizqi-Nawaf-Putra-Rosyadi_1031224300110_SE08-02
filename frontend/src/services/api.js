@@ -1,7 +1,9 @@
+import { API_ORIGIN } from './config';
+
 // ========================================================
 // PEDALRAYA API CLIENT SERVICE (NestJS Backend Integration)
 // ========================================================
-const API_BASE_URL = 'http://localhost:3000/routes';
+const API_BASE_URL = `${API_ORIGIN}/routes`;
 const TOKEN_KEY = 'pedalraya_access_token';
 
 /**

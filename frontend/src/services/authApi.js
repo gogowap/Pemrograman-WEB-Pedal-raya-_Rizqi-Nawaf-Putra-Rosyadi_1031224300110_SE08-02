@@ -1,3 +1,5 @@
+import { API_ORIGIN } from './config';
+
 // ========================================================
 // PEDALRAYA AUTH API CLIENT (JWT Auth)
 // ========================================================
@@ -5,7 +7,7 @@
 // header "Authorization: Bearer <token>" pada request privat.
 // ========================================================
 
-const AUTH_BASE_URL = 'http://localhost:3000/auth';
+const AUTH_BASE_URL = `${API_ORIGIN}/auth`;
 const TOKEN_KEY = 'pedalraya_access_token';
 const USER_KEY = 'pedalraya_user';
 

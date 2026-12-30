@@ -1,6 +1,7 @@
+import { API_ORIGIN } from './config';
 import { tokenStorage } from './authApi';
 
-const AI_BASE_URL = 'http://localhost:3000/ai';
+const AI_BASE_URL = `${API_ORIGIN}/ai`;
 
 export const routeDraftApi = {
   async generate(prompt) {
