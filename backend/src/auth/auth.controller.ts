@@ -7,7 +7,7 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { Throttle } from '@nestjs/throttler';
+import { Throttle } from '../common/throttle.guard.js';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
@@ -37,7 +37,7 @@ export class AuthController {
    * paling sering diserang brute-force untuk menebak password.
    * Melewati batas -> response 429 Too Many Requests.
    */
-  @Throttle({ default: { limit: 5, ttl: 60000 } })
+  @Throttle({ limit: 5, ttl: 60000 })
   @Post('login')
   @HttpCode(HttpStatus.OK)
   login(@Body() dto: LoginDto) {
